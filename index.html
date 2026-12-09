@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imⁿ · Imagination, to the power of n.</title>
+<meta name="description" content="Imⁿ is an independent project on imagination and intelligence. One idea, to the power of n.">
+<meta property="og:title" content="Imⁿ">
+<meta property="og:description" content="Imagination, to the power of n. 想象力的 n 次方。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://imtothen.github.io/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0B0B0F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0B0F'/%3E%3Ctext x='9' y='45' font-family='Helvetica,Arial,sans-serif' font-weight='600' font-size='30' letter-spacing='-2' fill='%23F4F1EA'%3EIm%3C/text%3E%3Ctext x='43' y='29' font-family='Helvetica,Arial,sans-serif' font-weight='600' font-size='16' fill='%23FF6A2B'%3En%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B0B0F; --ink2:#101015; --card:#131318; --line:#26262E;
+  --paper:#F4F1EA; --soft:#D8D3C9; --stone:#B9B4AA; --dim:#8E897F; --faint:#33333C;
+  --n:#FF6A2B;
+  --display:'Space Grotesk',ui-sans-serif,system-ui,sans-serif;
+  --text:'Inter',ui-sans-serif,system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  --zh:'Noto Serif SC','Songti SC','STSong',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--n);color:var(--ink)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+.n{color:var(--n)}
+.zh{font-family:var(--zh);letter-spacing:.04em}
+
+/* logo */
+.logo{display:inline-flex;align-items:flex-start;font-family:var(--display);font-weight:500;letter-spacing:-.05em;line-height:.82}
+.logo sup{font-size:.48em;line-height:1;color:var(--n);margin-left:.06em;letter-spacing:0;vertical-align:baseline}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(11,11,15,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.scrolled{border-bottom-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+nav .logo{font-size:30px}
+nav ul{display:flex;gap:clamp(18px,3vw,36px);list-style:none;font-size:15px}
+nav ul a{color:var(--stone);transition:color .2s}
+nav ul a:hover{color:var(--paper)}
+
+/* hero */
+.hero{position:relative;padding:clamp(80px,14vw,160px) 0 clamp(100px,14vw,170px);overflow:hidden}
+.powers{position:absolute;right:clamp(20px,5vw,48px);top:clamp(80px,12vw,140px);font-family:var(--display);font-size:20px;line-height:1.9;color:var(--faint);text-align:right;user-select:none}
+.powers span{display:block;opacity:0;transform:translateY(8px);animation:rise .8s ease forwards}
+.powers span:nth-child(1){animation-delay:.2s}.powers span:nth-child(2){animation-delay:.45s}
+.powers span:nth-child(3){animation-delay:.7s}.powers span:nth-child(4){animation-delay:.95s;color:var(--n)}
+.hero h1{font-family:var(--display);font-weight:500;font-size:clamp(52px,9vw,112px);line-height:.96;letter-spacing:-.045em;max-width:920px}
+.hero h1 .n{display:inline-block;transform-origin:left bottom;animation:pow 1.2s cubic-bezier(.2,1.3,.4,1) .5s both}
+.hero .sub{margin-top:28px;font-size:clamp(20px,2.4vw,30px);color:var(--soft)}
+.hero .lede{margin-top:40px;max-width:560px;font-size:19px;color:var(--stone)}
+.hero .lede-zh{margin-top:8px;max-width:560px;font-size:17px;line-height:1.8;color:var(--dim)}
+.cta{display:flex;gap:16px;flex-wrap:wrap;margin-top:44px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 28px;border-radius:999px;font-size:16px;font-weight:500;transition:transform .2s,background .2s,border-color .2s}
+.btn.primary{background:var(--n);color:var(--ink)}
+.btn.primary:hover{transform:translateY(-2px)}
+.btn.ghost{border:1px solid #3A3A44}
+.btn.ghost:hover{border-color:var(--paper)}
+
+/* sections */
+section{border-top:1px solid var(--line)}
+.pad{padding-top:clamp(88px,12vw,140px);padding-bottom:clamp(88px,12vw,140px)}
+.label{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--n);margin-bottom:22px}
+h2{font-family:var(--display);font-weight:500;font-size:clamp(36px,5vw,52px);line-height:1.08;letter-spacing:-.025em}
+h2 + .zh{margin-top:14px;font-size:20px;color:var(--soft)}
+
+/* name */
+.name{display:flex;flex-wrap:wrap;gap:64px}
+.name .head{flex:1 1 320px}
+.name .rows{flex:2 1 480px}
+.row{display:flex;flex-wrap:wrap;gap:12px 32px;padding:32px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .k{flex:0 0 150px;font-family:var(--display);font-size:34px;letter-spacing:-.02em}
+.row .v{flex:1 1 280px}
+.row .v p:first-child{font-size:20px;margin-bottom:8px}
+.row .v .zh{font-size:17px;line-height:1.8;color:var(--stone)}
+
+/* manifesto */
+.manifesto{background:var(--ink2)}
+.manifesto .big{font-family:var(--display);font-size:clamp(34px,5.4vw,64px);line-height:1.14;letter-spacing:-.03em;max-width:1000px}
+.manifesto .big-zh{margin-top:28px;font-size:clamp(20px,2.4vw,28px);line-height:1.7;color:var(--soft);max-width:900px}
+
+/* principles */
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:40px}
+.cell{background:var(--ink);padding:40px 32px;min-height:250px;display:flex;flex-direction:column;gap:12px;transition:background .3s}
+.cell:hover{background:#0F0F14}
+.cell .p{font-family:var(--display);font-size:16px;color:var(--dim)}
+.cell h3{margin-top:auto;font-family:var(--display);font-weight:500;font-size:28px;letter-spacing:-.01em}
+.cell .zh{font-size:16px;line-height:1.75;color:var(--stone)}
+
+/* works */
+.works{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;margin-top:44px}
+.work{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:36px;min-height:300px;display:flex;flex-direction:column;gap:10px;transition:border-color .3s,transform .3s}
+.work:hover{border-color:#3A3A44;transform:translateY(-3px)}
+.work .tag{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.work h3{margin-top:auto;font-family:var(--display);font-weight:500;font-size:30px;letter-spacing:-.015em}
+.work p{font-size:16px;color:var(--stone)}
+.work .zh{font-size:15px;line-height:1.7;color:var(--dim)}
+.status{margin-top:14px;font-size:14px;color:var(--n);display:flex;align-items:center;gap:8px}
+.status::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--n);animation:blink 2.4s ease-in-out infinite}
+
+/* join */
+.join .big{font-family:var(--display);font-weight:500;font-size:clamp(48px,7vw,80px);line-height:1.02;letter-spacing:-.04em}
+.join .big-zh{margin-top:16px;font-size:26px;color:var(--soft)}
+.links{display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;font-size:17px}
+.links a{border-bottom:1px solid #3A3A44;padding-bottom:4px;transition:color .2s,border-color .2s}
+.links a:hover{color:var(--n);border-color:var(--n)}
+footer{margin-top:110px;padding:28px 0 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--dim)}
+footer i{font-style:normal;color:var(--stone)}
+
+/* motion */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes pow{0%{transform:scale(.3) translateY(.3em);opacity:0}100%{transform:none;opacity:1}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal,.powers span{opacity:1;transform:none}
+}
+@media (max-width:640px){
+  nav ul{gap:16px;font-size:14px}
+  .powers{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Imⁿ home">Im<sup>n</sup></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#works">Works</a></li>
+      <li><a href="#join">Join</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="powers" aria-hidden="true"><span>n¹</span><span>n²</span><span>n³</span><span>nⁿ</span></div>
+    <h1>One idea.<br>To the power of <span class="n">n</span>.</h1>
+    <p class="sub zh">一个想法，n 次方地生长。</p>
+    <p class="lede">Imⁿ is an independent project on imagination and intelligence.</p>
+    <p class="lede-zh zh">Imⁿ 是一个关于想象力与智能的独立项目。</p>
+    <div class="cta">
+      <a class="btn primary" href="#works">See the works</a>
+      <a class="btn ghost" href="#join">Imagine with us</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap pad name">
+    <div class="head reveal">
+      <p class="label">The name · 名字</p>
+      <h2>Two readings,<br>one name.</h2>
+      <p class="zh">一个名字，两种读法。</p>
+    </div>
+    <div class="rows reveal">
+      <div class="row">
+        <span class="k">Imⁿ</span>
+        <div class="v"><p>Imagination, to the power of n.</p><p class="zh">想象力的 n 次方。每多一个人加入，想象力就多一个维度。</p></div>
+      </div>
+      <div class="row">
+        <span class="k">I'm n</span>
+        <div class="v"><p>Anyone can be the n.</p><p class="zh">我是 n。每个人都可以是那个未知数，也可以是那个无限。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="manifesto">
+  <div class="wrap pad reveal">
+    <p class="label">Manifesto · 宣言</p>
+    <p class="big">What can we imagine together that we could never imagine alone?</p>
+    <p class="big-zh zh">有哪些事情，是我们独自一人永远想象不到，却可以一起想象出来的？</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap pad">
+    <p class="label reveal">Principles · 原则</p>
+    <div class="grid3 reveal">
+      <div class="cell"><span class="p">n¹</span><h3>Start from one.</h3><p class="zh">从一个人、一个想法开始，先做出真正属于自己的东西。</p></div>
+      <div class="cell"><span class="p">n²</span><h3>Multiply, never add.</h3><p class="zh">合作不是相加，而是相乘。每次交流都应该让想法变大。</p></div>
+      <div class="cell"><span class="p n">nⁿ</span><h3>No ceiling.</h3><p class="zh">不给想象设上限。宁少而深，只做能打动人的作品。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="works">
+  <div class="wrap pad">
+    <div class="reveal">
+      <p class="label">Works · 作品</p>
+      <h2>n = 1, for now.</h2>
+      <p class="zh">现在，n 等于 1。</p>
+    </div>
+    <div class="works reveal">
+      <article class="work">
+        <span class="tag">Work 01 · 作品一</span>
+        <h3>Taking shape.</h3>
+        <p>The first work is being built from first principles.</p>
+        <p class="zh">第一件作品正在成形，从第一性原理出发。</p>
+        <span class="status">In progress · 进行中</span>
+      </article>
+      <article class="work">
+        <span class="tag">Notes · 笔记</span>
+        <h3>Imagining in the open.</h3>
+        <p>Experiments, failures and sketches, written along the way.</p>
+        <p class="zh">实验、失败与草图，边做边写。</p>
+        <span class="status">Coming soon · 即将发布</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="join" class="join">
+  <div class="wrap" style="padding-top:clamp(88px,12vw,140px)">
+    <div class="reveal">
+      <p class="label">Join · 加入</p>
+      <p class="big">Be the next <span class="n">n</span>.</p>
+      <p class="big-zh zh">成为下一个 n。</p>
+      <div class="links">
+        <a href="https://github.com/imtothen" target="_blank" rel="noopener">GitHub · imtothen</a>
+        <a href="mailto:imtothen@gmail.com">imtothen@gmail.com</a>
+      </div>
+    </div>
+    <footer>
+      <span>© 2026 Imⁿ</span>
+      <span>imtothen, read as <i>im to the n</i>.</span>
+    </footer>
+  </div>
+</section>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>8)};
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
+  },{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
