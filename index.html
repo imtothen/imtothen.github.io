@@ -47,6 +47,7 @@ main{position:relative;z-index:3}
 .bar nav{display:flex;gap:clamp(18px,3vw,40px)}
 .bar nav a{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#fff;opacity:.75;transition:opacity .2s}
 .bar nav a:hover{opacity:1}
+.bar nav .soon{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#fff;opacity:.35;cursor:default}
 
 /* hero */
 .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(28px,4vw,48px)}
@@ -154,7 +155,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin
 <header class="bar">
   <div class="wrap">
     <a class="mark" href="#top" aria-label="Imⁿ home">Im<sup>n</sup></a>
-    <nav><a href="#vision">Vision</a><a href="#products">Products</a><a href="#writing">Writing</a><a href="#contact">Contact</a></nav>
+    <nav><a href="#vision">Vision</a><span class="soon" title="Soon">Products</span><span class="soon" title="Soon">Writing</span><a href="#contact">Contact</a></nav>
   </div>
 </header>
 
@@ -210,18 +211,9 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin
     </div>
   </section>
 
-  <section class="panel" id="products">
-    <div class="wrap sec index">
-      <span id="writing"></span>
-      <div class="kicker"><span class="mono">IV / Products &amp; Writing</span><span class="mono">Soon</span></div>
-      <h2 class="reveal" style="max-width:1100px">Each product will live on its own page, <em>beside an essay on why it should exist.</em></h2>
-      <p class="lede reveal">The first ones are being built now.</p>
-    </div>
-  </section>
-
   <section class="panel" id="contact">
     <div class="wrap sec contact" style="padding-bottom:0">
-      <div class="kicker"><span class="mono">V / Contact</span><span class="mono">We read everything</span></div>
+      <div class="kicker"><span class="mono">IV / Contact</span><span class="mono">We read everything</span></div>
       <p class="big reveal">Imagine with <span class="n">us</span>.</p>
       <div class="grid reveal">
         <p>If something here moves you, or you carry an idea for something that has never existed, write to us.</p>
