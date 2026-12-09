@@ -44,6 +44,9 @@ main{position:relative;z-index:3}
 .bar .wrap{display:flex;justify-content:space-between;align-items:center;height:76px}
 .mark{font-family:var(--display);font-size:30px;line-height:1;color:var(--fg);letter-spacing:-.01em}
 .mark sup{font-size:.55em;font-style:italic;margin-left:1px;color:var(--n)}
+.brand{display:flex;align-items:baseline;gap:18px}
+.tagline{font-family:var(--display);font-style:italic;font-size:17px;color:var(--fg2);padding-left:18px;border-left:1px solid var(--rule);line-height:1}
+.tagline i{color:var(--n)}
 .bar nav{display:flex;gap:clamp(18px,3vw,40px)}
 .bar nav a{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--fg);opacity:.75;transition:opacity .2s}
 .bar nav a:hover{opacity:1}
@@ -166,6 +169,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin
   .reveal{opacity:1;transform:none;transition:none}
 }
 @media (max-width:860px){
+  .tagline{display:none}
   .hud{grid-template-columns:1fr 1fr}.hud .c{display:none}
   .essay .side,.essay ol,.verse{grid-column:1 / -1;position:static}
   .tr{grid-template-columns:44px 1fr;row-gap:6px}.tr p{grid-column:2;font-size:17px}
@@ -183,7 +187,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin
 
 <header class="bar">
   <div class="wrap">
-    <a class="mark" href="#top" aria-label="Imⁿ home">Im<sup>n</sup></a>
+    <div class="brand"><a class="mark" href="#top" aria-label="Imⁿ home">Im<sup>n</sup></a><span class="tagline">Imagination, to the power of <i>n</i>.</span></div>
     <nav><a href="#vision">Vision</a><a href="#products">Products</a><span class="soon" title="Soon">Writing</span><a href="#contact">Contact</a></nav>
   </div>
 </header>
