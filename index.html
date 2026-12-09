@@ -52,7 +52,7 @@ main{position:relative;z-index:3}
 .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(28px,4vw,48px)}
 .hero h1{font-family:var(--display);font-weight:400;font-size:clamp(46px,7.6vw,124px);line-height:.94;letter-spacing:-.025em;text-shadow:0 2px 40px rgba(7,7,10,.5)}
 .hero h1 em{font-style:italic;color:var(--fg2)}
-.hero h1 span{display:block;overflow:hidden}
+.hero h1 span{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
 .hero h1 span i{display:block;font-style:inherit;transform:translateY(105%);animation:up 1.4s cubic-bezier(.16,1,.3,1) forwards}
 .hero h1 span:nth-child(2) i{animation-delay:.12s}
 .hud{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:24px;margin-top:clamp(40px,6vw,72px);padding-top:22px;border-top:1px solid var(--rule);opacity:0;animation:fade 1.2s ease .9s forwards}
@@ -102,6 +102,7 @@ main{position:relative;z-index:3}
 
 /* index */
 .index h2{font-family:var(--display);font-weight:400;font-size:clamp(48px,6.4vw,104px);line-height:.95;letter-spacing:-.025em}
+.index h2 em{font-style:italic;color:var(--fg2)}
 .index .lede{margin-top:24px;max-width:560px;color:var(--fg2)}
 .rows{margin-top:clamp(48px,7vw,88px);border-top:1px solid var(--fg)}
 .row{position:relative;display:grid;grid-template-columns:120px 1fr 200px 90px;gap:16px;align-items:center;padding:30px 0;border-bottom:1px solid var(--rule);overflow:hidden}
@@ -153,7 +154,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin
 <header class="bar">
   <div class="wrap">
     <a class="mark" href="#top" aria-label="Imⁿ home">Im<sup>n</sup></a>
-    <nav><a href="#vision">Vision</a><a href="#index">Index</a><a href="#contact">Contact</a></nav>
+    <nav><a href="#vision">Vision</a><a href="#products">Products</a><a href="#writing">Writing</a><a href="#contact">Contact</a></nav>
   </div>
 </header>
 
@@ -163,7 +164,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin
       <h1><span><i>Most of the future</i></span><span><i><em>has not been imagined yet.</em></i></span></h1>
       <div class="hud">
         <p>Imⁿ is an independent studio for the age of imagination. When machines can build almost anything, the question becomes what is worth bringing into the world. We imagine it, and make the first version.</p>
-        <div class="c"><span id="nval">n = <b>1.00</b></span><br><span class="mono">Move to raise it</span></div>
+        <div class="c"><span id="nval">n = <b>1.00</b></span><br><span class="mono">Move to raise it. Click to ignite.</span></div>
         <div class="r"><span class="mono">Est. 2026</span></div>
       </div>
     </div>
@@ -179,7 +180,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin
         </div>
         <div class="verse reveal">
           <p>For most of history,<br>the limit was the hand.<br>We could picture more than we could make.</p>
-          <p>That limit is dissolving.<br>Machines are learning to build, to reason, to act,<br>and the distance between a thought and a thing<br>is closing to almost nothing.</p>
+          <p>That limit is breaking.<br>Intelligence is compounding.<br>Machines are learning to build, to reason, to act,<br>and the distance between a thought and a thing<br>is collapsing toward zero.</p>
           <p>What remains is the oldest question,<br>with nowhere left to hide:<br>what should exist?</p>
           <p>Not only better tools.<br>New instruments for thinking.<br>New ways to work, to play, to ask.<br>Forms of life between people and machines<br>that no one has a word for yet.</p>
           <p>We go looking for them.<br>We give each one a body, however small,<br>so it can be held, doubted, and made better.</p>
@@ -209,11 +210,11 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin
     </div>
   </section>
 
-  <section class="panel" id="index">
+  <section class="panel" id="products">
     <div class="wrap sec index">
-      <div class="kicker"><span class="mono">IV / Index</span><span class="mono">Updated as they ship</span></div>
+      <div class="kicker"><span class="mono">IV / Products</span><span class="mono">Each with its own page and essay</span></div>
       <h2 class="reveal">n = 1, for now.</h2>
-      <p class="lede reveal">Demos and products, released as they are ready. Each one is a question asked in a form you can touch.</p>
+      <p class="lede reveal">Products and demos, released when they are ready. Each one gets its own page, and an essay on why it should exist.</p>
       <div class="rows reveal">
         <div class="row"><span class="mono">No. 001</span><span class="t">On the workbench</span><span class="mono s">In progress</span><span class="mono y">2026</span></div>
         <div class="row dim"><span class="mono">No. 002</span><span class="t"><i>Forthcoming</i></span><span class="mono s">Queued</span><span class="mono y">2027</span></div>
@@ -222,9 +223,20 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin
     </div>
   </section>
 
+  <section class="panel" id="writing">
+    <div class="wrap sec index">
+      <div class="kicker"><span class="mono">V / Writing</span><span class="mono">One essay per product</span></div>
+      <h2 class="reveal">The thinking <em>behind the things.</em></h2>
+      <p class="lede reveal">Every product is paired with an essay: the idea, the bet, and what we learned by building it. The first one arrives with the first product.</p>
+      <div class="rows reveal">
+        <div class="row dim"><span class="mono">Essay 001</span><span class="t"><i>Arrives with No. 001</i></span><span class="mono s">Drafting</span><span class="mono y">2026</span></div>
+      </div>
+    </div>
+  </section>
+
   <section class="panel" id="contact">
     <div class="wrap sec contact" style="padding-bottom:0">
-      <div class="kicker"><span class="mono">V / Contact</span><span class="mono">We read everything</span></div>
+      <div class="kicker"><span class="mono">VI / Contact</span><span class="mono">We read everything</span></div>
       <p class="big reveal">Imagine with <span class="n">us</span>.</p>
       <div class="grid reveal">
         <p>If something here moves you, or you carry an idea for something that has never existed, write to us.</p>
@@ -255,7 +267,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin
   var vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   var fs=[
   'precision highp float;',
-  'uniform vec2 R;uniform float T;uniform vec2 M;uniform float N;uniform float S;',
+  'uniform vec2 R;uniform float T;uniform vec2 M;uniform float N;uniform float S;uniform vec3 B;',
   'float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
   'float no(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);',
   ' return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}',
@@ -282,6 +294,11 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin
   ' col+=ember*pow(g,3.)*.9*smoothstep(.6,0.,d);',
   ' col+=ember*line*.5*exp(-d*2.5);',
   ' col+=warm*.08*exp(-d*4.);',
+  ' vec2 bc=(B.xy-.5*R)/R.y; float age=T-B.z; float bd=length(uv-bc);',
+  ' float ring=exp(-pow((bd-age*.9)*9.,2.))*exp(-age*1.1)*step(0.,age);',
+  ' float flash=exp(-bd*6.)*exp(-age*4.)*step(0.,age);',
+  ' col+=mix(ember,warm,.35)*(ring*.9+flash*1.2);',
+  ' col+=warm*line*ring*1.5;',
   ' col*=1.-.55*length(uv*vec2(.7,1.));',
   ' gl_FragColor=vec4(col,1.);',
   '}'].join('\n');
@@ -292,12 +309,14 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin
   gl.useProgram(pr);
   var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   var lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+  var uB=gl.getUniformLocation(pr,'B'),bx=.5,by=.5,bt=.6;
   var uR=gl.getUniformLocation(pr,'R'),uT=gl.getUniformLocation(pr,'T'),uM=gl.getUniformLocation(pr,'M'),uN=gl.getUniformLocation(pr,'N'),uS=gl.getUniformLocation(pr,'S');
 
   var scale=.6, W=0, H=0;
   function size(){var dpr=Math.min(window.devicePixelRatio||1,1.5);W=Math.floor(innerWidth*dpr*scale);H=Math.floor(innerHeight*dpr*scale);c.width=W;c.height=H;gl.viewport(0,0,W,H)}
   size();addEventListener('resize',size);
 
+  var t0=performance.now();
   var mx=.62,my=.42,tx=mx,ty=my,n=1,nT=1.6,last=null;
   function move(x,y){
     var nx=x/innerWidth, ny=1-y/innerHeight;
@@ -305,16 +324,17 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin
     last=[nx,ny];tx=nx;ty=ny;
   }
   addEventListener('pointermove',function(e){move(e.clientX,e.clientY)},{passive:true});
+  addEventListener('pointerdown',function(e){if(e.target.closest('a'))return;bx=e.clientX/innerWidth;by=1-e.clientY/innerHeight;bt=(performance.now()-t0)/1000;nT=Math.min(7,nT+1.5)});
   addEventListener('touchmove',function(e){var t=e.touches[0];if(t)move(t.clientX,t.clientY)},{passive:true});
 
-  var t0=performance.now(), shown='';
+  var shown='';
   function frame(now){
     var t=(now-t0)/1000;
     mx+=(tx-mx)*.06;my+=(ty-my)*.06;
-    nT=Math.max(1.6,nT-.0025);
+    nT=Math.max(1.6+Math.min(3,t*t*.012),nT-.0025);
     n+=(nT-n)*.04;
     var s=Math.min(1,scrollY/innerHeight);
-    gl.uniform2f(uR,W,H);gl.uniform1f(uT,t);gl.uniform2f(uM,mx*W,my*H);gl.uniform1f(uN,n);gl.uniform1f(uS,s);
+    gl.uniform2f(uR,W,H);gl.uniform1f(uT,t);gl.uniform2f(uM,mx*W,my*H);gl.uniform1f(uN,n);gl.uniform1f(uS,s);gl.uniform3f(uB,bx*W,by*H,bt);
     gl.drawArrays(gl.TRIANGLES,0,3);
     var v=n.toFixed(2); if(v!==shown){shown=v;nOut.textContent=v}
     if(!reduce) requestAnimationFrame(frame);
