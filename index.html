@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Imⁿ</title>
-<meta name="description" content="Imⁿ is an independent studio for imagination and intelligence. We publish demos: ideas built into a form that can answer back.">
+<title>Imⁿ · What comes next has not been imagined yet</title>
+<meta name="description" content="Imⁿ is an independent studio. As agents learn to do the work, the hard part is deciding what should exist. We imagine it, then build the first demo.">
 <meta property="og:title" content="Imⁿ">
-<meta property="og:description" content="Imagination does not add. It raises to a power.">
+<meta property="og:description" content="What comes next has not been imagined yet.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://imtothen.github.io/">
 <meta name="twitter:card" content="summary">
@@ -82,6 +82,17 @@ main{position:relative;z-index:3}
 .essay li p{font-family:var(--display);font-size:clamp(24px,2.3vw,32px);line-height:1.28;letter-spacing:-.005em;color:var(--fg2)}
 .essay li p b{font-weight:400;color:var(--fg)}
 
+.verse{grid-column:6 / span 7;display:flex;flex-direction:column;gap:36px}
+.verse p{font-family:var(--display);font-size:clamp(26px,2.6vw,38px);line-height:1.28;letter-spacing:-.005em;color:var(--fg2)}
+.verse p:first-child{color:var(--fg)}
+.verse p.last{font-style:italic;color:var(--fg);padding-top:28px;border-top:1px solid var(--rule)}
+.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--fg)}
+.theme{padding:32px 32px 44px 0;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:14px;min-height:300px}
+.theme+.theme{padding-left:32px}
+.theme:last-child{border-right:0}
+.theme h3{margin-top:auto;font-family:var(--display);font-weight:400;font-size:clamp(34px,3.4vw,52px);line-height:1;letter-spacing:-.015em}
+.theme p{color:var(--fg2);font-size:17px;max-width:360px}
+
 /* question */
 .question{min-height:100vh;display:flex;align-items:center;border-top:1px solid var(--rule)}
 .question q{display:block;quotes:none;font-family:var(--display);font-size:clamp(46px,7.6vw,128px);line-height:.98;letter-spacing:-.025em;max-width:1200px;text-shadow:0 2px 50px rgba(7,7,10,.7)}
@@ -127,7 +138,8 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin
 }
 @media (max-width:860px){
   .hud{grid-template-columns:1fr 1fr}.hud .c{display:none}
-  .essay .side,.essay ol{grid-column:1 / -1;position:static}
+  .essay .side,.essay ol,.verse{grid-column:1 / -1;position:static}
+  .themes{grid-template-columns:1fr}.theme,.theme+.theme{padding:28px 0 36px;border-right:0;border-bottom:1px solid var(--rule);min-height:0}
   .row{grid-template-columns:80px 1fr;row-gap:8px}.row .y{display:none}.row .s{grid-column:2}
   .contact .grid p,.contact .links{grid-column:1 / -1}
 }
@@ -141,56 +153,65 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin
 <header class="bar">
   <div class="wrap">
     <a class="mark" href="#top" aria-label="Imⁿ home">Im<sup>n</sup></a>
-    <nav><a href="#on-n">On n</a><a href="#index">Index</a><a href="#contact">Contact</a></nav>
+    <nav><a href="#vision">Vision</a><a href="#index">Index</a><a href="#contact">Contact</a></nav>
   </div>
 </header>
 
 <main>
   <section class="hero" id="top">
     <div class="wrap">
-      <h1><span><i>Imagination does not add.</i></span><span><i><em>It raises to a power.</em></i></span></h1>
+      <h1><span><i>What comes next</i></span><span><i><em>has not been imagined yet.</em></i></span></h1>
       <div class="hud">
-        <p>Imⁿ is an independent studio for imagination and intelligence. We publish demos: ideas built into a form that can answer back.</p>
+        <p>Imⁿ is an independent studio. As agents learn to do the work, the hard part is deciding what should exist. We imagine it, then build the first demo.</p>
         <div class="c"><span id="nval">n = <b>1.00</b></span><br><span class="mono">Move to raise it</span></div>
         <div class="r"><span class="mono">Est. 2026</span></div>
       </div>
     </div>
   </section>
 
-  <section class="panel" id="on-n">
+  <section class="panel" id="vision">
     <div class="wrap sec">
-      <div class="kicker"><span class="mono">I / On n</span><span class="mono">Seven notes</span></div>
+      <div class="kicker"><span class="mono">I / Vision</span><span class="mono">The age of imagination</span></div>
       <div class="essay">
         <div class="side reveal">
-          <h2>The most modest letter in mathematics <em>is the one we chose.</em></h2>
-          <p>Notes toward a way of working. Read them in any order.</p>
+          <h2>Doing is getting cheap. <em>Imagining is not.</em></h2>
+          <p>A short statement of what we believe, and why we build.</p>
         </div>
-        <ol>
-          <li class="reveal"><p><b>n promises nothing in particular.</b> Only that something can be counted, and that the counting is not over.</p></li>
-          <li class="reveal"><p>A number describes a thing. <b>A variable describes a possibility.</b> We choose to work among possibilities.</p></li>
-          <li class="reveal"><p>An idea in one mind is a point. Given to a second, it becomes a line, because it now has a direction its author did not choose. Given to many, it gains dimensions no one designed. <b>That is not addition. It is a change of power.</b></p></li>
-          <li class="reveal"><p>To say <b>I'm n</b> is to refuse a fixed value. Not yet counted. Not yet finished. Still able to change the result.</p></li>
-          <li class="reveal"><p>A demo is the most honest size for an idea. It cannot hide behind adjectives. <b>It runs or it doesn't. You feel something or you don't.</b></p></li>
-          <li class="reveal"><p>We make small things on purpose. A small thing can be finished. A finished thing can be shared. <b>Only a shared thing can be raised to n.</b></p></li>
-          <li class="reveal"><p>Machines that think will not make imagination less necessary. They make it the scarce part. <b>What matters now is what we choose to imagine, and with whom.</b></p></li>
-        </ol>
+        <div class="verse reveal">
+          <p>Machines are learning to act.<br>Soon, doing will cost almost nothing.</p>
+          <p>What stays rare<br>is the picture of what is worth doing.</p>
+          <p>So the old shapes must be drawn again:<br>how we ask,<br>how we work,<br>how a person and a machine<br>think inside the same loop.</p>
+          <p>No one knows these shapes yet.<br>We build them small,<br>one demo at a time,<br>and put them in your hands.</p>
+          <p class="last">Not a prediction.<br>A sketch, offered early,<br>to anyone who wants to draw with us.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="rethink">
+    <div class="wrap sec">
+      <div class="kicker"><span class="mono">II / What we rethink</span><span class="mono">Three open questions</span></div>
+      <div class="themes">
+        <div class="theme reveal"><span class="mono">01</span><h3>Interaction</h3><p>The chat box is a first draft. We look for interfaces that understand context, act on it, and show their work.</p></div>
+        <div class="theme reveal"><span class="mono">02</span><h3>Work</h3><p>When an agent can do the task, the job becomes choosing the task. We design for that shift.</p></div>
+        <div class="theme reveal"><span class="mono">03</span><h3>The loop</h3><p>Who proposes, who decides, who learns. We prototype new ways for people and machines to steer each other.</p></div>
       </div>
     </div>
   </section>
 
   <section class="question">
     <div class="wrap">
-      <span class="mono">II / The question</span>
-      <q class="reveal" style="margin-top:32px">What can we imagine together that we could <em>never imagine alone?</em></q>
-      <div class="after reveal"><p>We do not know yet. That is why n is a variable, and not a number.</p></div>
+      <span class="mono">III / The question</span>
+      <q class="reveal" style="margin-top:32px">What does not exist yet, <em>and should?</em></q>
+      <div class="after reveal"><p>It is the only question we work on. The n in our name stands for it: the unknown that has not been named yet. Every demo is one attempt at an answer.</p></div>
     </div>
   </section>
 
   <section class="panel" id="index">
     <div class="wrap sec index">
-      <div class="kicker"><span class="mono">III / Index</span><span class="mono">Updated as they ship</span></div>
+      <div class="kicker"><span class="mono">IV / Index</span><span class="mono">Updated as they ship</span></div>
       <h2 class="reveal">n = 1, for now.</h2>
-      <p class="lede reveal">Each demo is a question asked in a form you can touch. The first ones are on the workbench.</p>
+      <p class="lede reveal">Demos and products, released as they are ready. Each one is a question asked in a form you can touch.</p>
       <div class="rows reveal">
         <div class="row"><span class="mono">No. 001</span><span class="t">On the workbench</span><span class="mono s">In progress</span><span class="mono y">2026</span></div>
         <div class="row dim"><span class="mono">No. 002</span><span class="t"><i>Forthcoming</i></span><span class="mono s">Queued</span><span class="mono y">2027</span></div>
@@ -201,16 +222,16 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin
 
   <section class="panel" id="contact">
     <div class="wrap sec contact" style="padding-bottom:0">
-      <div class="kicker"><span class="mono">IV / Correspondence</span><span class="mono">Slow, considered replies</span></div>
-      <p class="big reveal">Be the next <span class="n">n</span>.</p>
+      <div class="kicker"><span class="mono">V / Contact</span><span class="mono">We read everything</span></div>
+      <p class="big reveal">Imagine with <span class="n">us</span>.</p>
       <div class="grid reveal">
-        <p>If an idea of yours would be better shared, write to us. The best demos rarely begin in one mind.</p>
+        <p>If something here moves you, or there is a thing you think should exist, write to us.</p>
         <div class="links">
           <a href="mailto:imtothen@gmail.com"><span>imtothen@gmail.com</span><span>Write</span></a>
           <a href="https://github.com/imtothen" target="_blank" rel="noopener"><span>GitHub</span><span>Source</span></a>
         </div>
       </div>
-      <footer><span class="mono">© 2026 Imⁿ</span><span class="mono">Imagination, to the power of n</span></footer>
+      <footer><span class="mono">© 2026 Imⁿ</span><span class="mono">An age of imagination</span></footer>
     </div>
   </section>
 </main>
