@@ -23,6 +23,35 @@
     varying mediump vec2 axis;
     varying mediump float aspect;
     mat2 rotate(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
+    // The influence of each eddy falls away smoothly from its centre.
+    vec2 eddy(vec2 p,vec2 centre,float falloff,float strength){
+      vec2 d=p-centre;
+      return centre+rotate(strength*exp(-falloff*dot(d,d)))*d;
+    }
+    // x follows the flow, v runs across it. Bend the surface at three
+    // different scales so the fine folds follow the larger ones.
+    vec3 current(float x,float v,out float light){
+      float a=.64*t;
+      float q=2.82*x-2.5*v+.33*sin(2.4*x+3.2*v+.86*a);
+      float y=.17*x+.255*v+.216*sin(q-.56*a)+.104*sin(2.7*x+2.6*v+.65*a)+.062*sin(3.8*v+4.*x-.34*a);
+      float z=-.29*v+.204*cos(q+.6*a);
+      vec2 p=vec2(x+.086*cos(2.2*x+3.1*v-.6*a),y);
+      p=eddy(p,vec2(.24+.12*sin(.47*a),.19+.1*cos(.65*a)),6.75,1.19+.35*cos(.56*a));
+      p=eddy(p,vec2(-.33+.13*sin(.46*a),-.18+.12*sin(.55*a)),9.3,-.93+.39*sin(.51*a));
+      p+=.046*vec2(cos(5.3*p.y-4.3*p.x+.55*a),sin(6.2*p.x+4.7*p.y+.52*a));
+      p+=.021*vec2(sin(8.9*p.x+7.1*p.y+.73*a),cos(9.7*p.x-9.4*p.y-.49*a));
+      p+=.009*vec2(cos(17.*p.y+13.4*p.x-.53*a),sin(19.1*p.x+17.2*p.y+.6*a));
+      p.y+=.015*sin(9.1*v+4.*x+.62*a)+.006*sin(19.6*v-5.7*x+.3*a);
+      p+=.031*vec2(sin(7.*x+5.7*v-.37*a),cos(5.75*x-7.*v+.76*a));
+      p.y+=.01*sin(11.*x+21.*v-.48*a)+.006*cos(28.*x+17.*v+.54*a);
+      p.x+=.016*cos(8.*p.x+13.*v-.87*a);
+      float band=.5+.5*cos(6.8*v+1.56*x+.78*cos(y*3.+a));
+      light=.16+.55*band+.29*(.5+.5*sin(2.8*x+2.3*v+.44*a));
+      return vec3(p,z);
+    }
+    vec3 dye(float light){
+      return mix(vec3(.60,.031,.069),vec3(1.,.60,.45),light*light*light);
+    }
     void main(){
       float k=grain.x, kind=grain.y;
       float e=n-1.6;
@@ -33,13 +62,20 @@
       vec3 hue=paint.rgb;
       float crest=smoothstep(.96,1.54,age)*exp(-max(age-1.54,0.)*2.52);
       float drift=1.-exp(-max(0.,age-1.3)*1.76);
-      float tide=smoothstep(2.02,3.95,age);
+      float tide=smoothstep(2.02,4.05,age);
       float flight=0.;
       float movement=0.;
       style=kind;
       // The superscript is the origin of the first generation.
       vec2 exponent=vec2(.631,.208);
-      if(kind>=9.) {
+      if(kind==11.){
+        float light;
+        p=current(source.x,source.y,light);
+        style=-1.;
+        float form=smoothstep(2.22,4.35,age);
+        a*=density*form*(.62+1.06*light);
+        hue=dye(light);
+      } else if(kind>=9.) {
         // Gently curved paths converge on the wordmark at different times.
         float gather=smoothstep(-1.36+.16*k,-.67+.22*k,age);
         float loose=1.-gather;
@@ -91,23 +127,31 @@
         hue=mix(vec3(1.,.126,.057),vec3(1.,.83,.67),temperature*(.36+.64*sparkle));
         style=kind==7.?1.:0.;
         if(kind==6.||kind==8.) movement=(1.-u)*.84+flight*(1.-flight)*4.;
-        // The same embers settle into a moving surface. The two independent
-        // random samples in paint keep neighbouring sparks on different paths.
-        if(age>2.02&&kind!=8.){
-          float settle=smoothstep(2.02,3.56+.68*paint.b,age);
-          float x=(paint.b-.5)*2.62;
-          float z=(grain.x>.2?fract(39.5*paint.b):sqrt(paint.g))*2.12-1.22;
-          float phase=3.9*z-1.5*x+.85*t;
-          float swell=sin(phase+.88*sin(3.7*x+z+.57*t));
-          float ripple=sin(7.2*z+3.5*x-1.2*t+.84*swell);
-          float y=-.075-.34*z+.189*swell+.065*ripple;
-          y+=.038*sin(14.*x+12.*z+.67*t+ripple)+.013*sin(30.*z+6.*x-t);
-          p=mix(p,vec3(x,y,z),settle);
-          float glint=.5+.5*swell;
-          hue=mix(hue,mix(vec3(.9,.06,.047),vec3(1.,.48,.32),glint*glint),settle);
-          sz*=1.+settle*.46;
-          a*=1.+settle*(3.5+4.*glint*glint);
-          if(grain.x>.2)a*=1.-.64*settle;
+        // Let individual embers drift onto the same sheet at staggered times.
+        if(age>2.02 && kind!=8.){
+          float settle=smoothstep(2.02,3.81+.63*paint.b,age);
+          float x=(paint.b-.5)*2.49;
+          float v=2.*sqrt(paint.g)-1.;
+          float light;
+          vec3 to=current(x,v,light);
+          float k1=fract(paint.b*2317.), k2=fract(paint.g*1847.);
+          float lift=pow(k1,7.);
+          to.y+=lift*.91*(k2-.46)+.005*sin(k2*23.);
+          to.z+=lift*.35*(k2-.48);
+          p=mix(p,to,settle);
+          hue=mix(hue,dye(light),settle);
+          float glint=smoothstep(.96,1.,k2);
+          float opacity=(.111+.182*light+.4*glint)*(.82+.18*sin(25.*k1+1.22*t));
+          float size=1.41+glint*1.85;
+          // Only a subset of the sparks needs a soft halo. Shrink the others
+          // as they cool to avoid blending large, transparent point sprites.
+          if(kind==7.){
+            float glow=step(.51,fract(paint.b*149.));
+            size=glow*(37.+48.*k1);
+            opacity=glow*(.097+.09*glint);
+          }
+          sz=mix(sz,size,settle);
+          a=mix(a,opacity,settle);
         }
       } else if(kind==4.) {
         // Suspended in front of the main volume, with the closest dust out of focus.
@@ -150,15 +194,16 @@
         hue=mix(hue,vec3(1.,.66,.46),.38*flash);
         if(kind<0.)a*=density;
       }
-      if(kind<6.)a*=1.-tide*((kind==2.||kind==4.) ? .45 : .8);
+      if(kind<6.)a*=1.-tide;
       // An orbiting perspective camera with a short forward push at ignition.
       float yaw=.38*pointer.x+.255*sin(.54*t)-.26*(1.-drift)+.13*crest;
       float pitch=.31*pointer.y+.15*cos(.48*t)-.1*crest;
-      pitch*=1.-.5*tide;
+      yaw*=1.-.64*tide;
+      pitch*=1.-.54*tide;
       // Follow the sparks back to the middle as they fill the viewport.
       float pan=smoothstep(.17,1.23,age);
       if(kind<9.)p.xy+=exponent*(1.-pan);
-      p.xy=rotate((spin*(1.-.72*tide)+.048*sin(t*.48))*pan)*p.xy;
+      p.xy=rotate((spin*(1.-.85*tide)+.048*sin(t*.48))*pan)*p.xy;
       p.xz=rotate(yaw*(.23+.77*pan))*p.xz;
       p.yz=rotate(pitch*(.23+.77*pan))*p.yz;
       float distanceToEye=2.13-.39*crest-.19*drift-p.z;
@@ -166,7 +211,7 @@
       vec2 center=vec2(-.06,-.026)+.035*pointer;
       vec2 q=p.xy*zoom+center;
       float edge=1.-smoothstep(.76,1.025,length(q));
-      if(kind<9.)edge*=smoothstep(textEdge,textEdge+.22,q.x);
+      if(kind<9.||kind==11.)edge*=smoothstep(textEdge,textEdge+.22,q.x);
       a*=edge*smoothstep(.12,.52,distanceToEye);
       float blur=smoothstep(.42,1.53,abs(p.z));
       float hot=smoothstep(.36,1.5,p.z);
@@ -426,6 +471,22 @@
   }
   wordmark();
   const markCount=vertices.length/10-count;
+  // A sparse set of continuous threads shares the surface of the cooled sparks.
+  const threadStart=vertices.length/10;
+  const savedSeed=seed;
+  const segments=192;
+  for(let i=0;i<426;i++){
+    const v=rand()*2-1, opacity=.035+.124*rand()**4;
+    const start=rand()*.64-1.43,end=.72+rand()*.72;
+    // Zero alpha at both ends hides the joins in a single line strip.
+    for(let j=0;j<=segments;j++){
+      const f=j/segments, x=start+(end-start)*f;
+      const strength=j===0||j===segments ? 0 : opacity*sin(PI*f)**.64;
+      vertices.push(x,v,0,1,1,1,1,strength,0,11);
+    }
+  }
+  seed=savedSeed;
+  const threadCount=vertices.length/10-threadStart;
   const buffer=gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
   gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.STATIC_DRAW);
@@ -491,13 +552,14 @@
   }
   function draw(){
     bind(buffer,false);
-    if(age>.76){
+    if(age>.76&&age<4.05){
       gl.drawArrays(gl.LINE_STRIP,0,lines);
       const first=age>1.08&&age<2.75?lines:gasStart;
       gl.drawArrays(gl.POINTS,first,(age>1.42?count:dustEnd)-first);
     }
     if(age<=1.42) gl.drawArrays(gl.POINTS,core,count-core);
     if(age<1.8&&markCount) gl.drawArrays(gl.POINTS,count,markCount);
+    if(age>2.22)gl.drawArrays(gl.LINE_STRIP,threadStart,threadCount);
     if(age>=times[0]){
       bind(chain,true);
       const next=groups.find(g=>g.start>age);
