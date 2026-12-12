@@ -1,4 +1,4 @@
-// A spark lights four new sparks in 3D. The expanding cloud stays in motion.
+// Embers gather into Imⁿ. The exponent ignites a cascade in three dimensions.
 (() => {
   const canvas=document.getElementById('field');
   const stage=document.querySelector('.hero');
@@ -16,7 +16,7 @@
     attribute vec4 paint;
     attribute vec2 grain;
     attribute vec4 origin;
-    uniform float t, n, age, density, spin;
+    uniform float t, n, age, density, spin, textEdge;
     uniform vec2 pointer;
     varying mediump vec4 tint;
     varying mediump float style;
@@ -33,24 +33,40 @@
       vec3 hue=paint.rgb;
       float crest=smoothstep(.96,1.54,age)*exp(-max(age-1.54,0.)*2.52);
       float drift=1.-exp(-max(0.,age-1.3)*1.76);
+      float tide=smoothstep(2.02,3.95,age);
       float flight=0.;
       float movement=0.;
       style=kind;
-      if(kind==9.) {
-        // The dot catches first. A wave of heat then moves down the stroke.
-        float depth=clamp(-p.y/.86,0.,1.);
-        float delay=.12+.53*depth+.12*k;
+      // The superscript is the origin of the first generation.
+      vec2 exponent=vec2(.631,.208);
+      if(kind>=9.) {
+        // Gently curved paths converge on the wordmark at different times.
+        float gather=smoothstep(-1.36+.16*k,-.67+.22*k,age);
+        float loose=1.-gather;
+        // A few embers lag behind the outline.
+        loose+=step(.946,k)*(.45+.4*sin(k*350.+age*1.1))*(1.-loose);
+        vec3 ray=vec3(cos(257.*k),sin(257.*k),sin(691.*k));
+        vec3 dust=ray*(.12+1.08*fract(37.7*k));
+        dust.xy=rotate(.57*loose)*dust.xy;
+        float wave=length(p.xy-exponent);
+        float delay=kind==10. ? .14+.1*k : .21+.4*wave+.11*k;
         float since=age-delay;
-        float heat=smoothstep(-.18,0.,since);
-        float split=max(0.,since);
-        float u=1.-exp(-split*2.5);
-        vec3 scatter=vec3(cos(83.*k),sin(83.*k),sin(191.*k)*1.38);
-        p+=u*(scatter*(.055+.83*k*k)+vec3(p.x*.75,depth*.39,.03));
-        a*=(.82+.18*sin(k*311.+age*7.))*(1.-smoothstep(.01,.74,since));
-        a*=1.-.45*u;
-        hue=mix(hue,vec3(1.,.76,.53),.55*heat*(1.-u));
-        sz*=1.+.21*heat;
-        movement=.37*u*(1.-u);
+        float heat=smoothstep(-.25,0.,since);
+        float u=1.-exp(-max(0.,since)*2.55);
+        if(kind==10.){
+          float charge=smoothstep(-.16,.17,age);
+          p.xy+=.28*charge*(p.xy-exponent);
+          a*=1.3+.56*charge;
+        }
+        p+=dust*loose+.032*loose*vec3(sin(14.*p.y),cos(9.*p.x),0.);
+        // Heat travels from the exponent across m and I, releasing the dust.
+        p+=u*(ray*vec3(1.,1.,1.42)*(.11+.89*k*k)+vec3(-.45*p.x,.18*p.x,.04));
+        a*=(.83+.17*sin(k*311.+age*7.))*(1.-smoothstep(.09,.84,since));
+        a*=1.-.41*u;
+        hue=mix(vec3(1.,.15,.077),hue,.18+.82*gather);
+        hue=mix(hue,vec3(1.,.76,.53),.72*heat*(1.-u));
+        sz*=1.+.18*heat+.22*loose+.12*gather;
+        movement=.52*u*(1.-u)+.36*gather*loose;
         style=source.w>8.?1.:0.;
       } else if(kind>=6.) {
         // Each particle is born at the exact 3D position of its parent.
@@ -71,9 +87,28 @@
         }
         a*=step(0.,elapsed)*(.19+.81*sparkle);
         sz*=.78+.4*sparkle;
-        hue=mix(vec3(1.,.126,.057),vec3(1.,.83,.67),paint.g*(.36+.64*sparkle));
+        float temperature=kind==7. ? .06 : paint.g;
+        hue=mix(vec3(1.,.126,.057),vec3(1.,.83,.67),temperature*(.36+.64*sparkle));
         style=kind==7.?1.:0.;
         if(kind==6.||kind==8.) movement=(1.-u)*.84+flight*(1.-flight)*4.;
+        // The same embers settle into a moving surface. The two independent
+        // random samples in paint keep neighbouring sparks on different paths.
+        if(age>2.02&&kind!=8.){
+          float settle=smoothstep(2.02,3.56+.68*paint.b,age);
+          float x=(paint.b-.5)*2.62;
+          float z=(grain.x>.2?fract(39.5*paint.b):sqrt(paint.g))*2.12-1.22;
+          float phase=3.9*z-1.5*x+.85*t;
+          float swell=sin(phase+.88*sin(3.7*x+z+.57*t));
+          float ripple=sin(7.2*z+3.5*x-1.2*t+.84*swell);
+          float y=-.075-.34*z+.189*swell+.065*ripple;
+          y+=.038*sin(14.*x+12.*z+.67*t+ripple)+.013*sin(30.*z+6.*x-t);
+          p=mix(p,vec3(x,y,z),settle);
+          float glint=.5+.5*swell;
+          hue=mix(hue,mix(vec3(.9,.06,.047),vec3(1.,.48,.32),glint*glint),settle);
+          sz*=1.+settle*.46;
+          a*=1.+settle*(3.5+4.*glint*glint);
+          if(grain.x>.2)a*=1.-.64*settle;
+        }
       } else if(kind==4.) {
         // Suspended in front of the main volume, with the closest dust out of focus.
         float glide=1.-exp(-max(0.,age-1.42)*1.75);
@@ -94,7 +129,7 @@
         style=0.;
       } else if(r<.0001){
         sz*=.68+.5*crest+.5*(1.-smoothstep(.17,.37,age));
-        a*=.88;
+        a*=.88*smoothstep(.08,.29,age);
         if(kind==1.)hue=vec3(1.,.1,.04);
       } else {
         // The hot gas blooms behind the last three generations. It cools
@@ -115,13 +150,15 @@
         hue=mix(hue,vec3(1.,.66,.46),.38*flash);
         if(kind<0.)a*=density;
       }
+      if(kind<6.)a*=1.-tide*((kind==2.||kind==4.) ? .45 : .8);
       // An orbiting perspective camera with a short forward push at ignition.
       float yaw=.38*pointer.x+.255*sin(.54*t)-.26*(1.-drift)+.13*crest;
       float pitch=.31*pointer.y+.15*cos(.48*t)-.1*crest;
-      // Pan from the centre of the italic i to its dot as the cascade grows.
+      pitch*=1.-.5*tide;
+      // Follow the sparks back to the middle as they fill the viewport.
       float pan=smoothstep(.17,1.23,age);
-      p.xy+=vec2(.084,.388)*(1.-pan);
-      p.xy=rotate((spin+.048*sin(t*.48))*pan)*p.xy;
+      if(kind<9.)p.xy+=exponent*(1.-pan);
+      p.xy=rotate((spin*(1.-.72*tide)+.048*sin(t*.48))*pan)*p.xy;
       p.xz=rotate(yaw*(.23+.77*pan))*p.xz;
       p.yz=rotate(pitch*(.23+.77*pan))*p.yz;
       float distanceToEye=2.13-.39*crest-.19*drift-p.z;
@@ -129,6 +166,7 @@
       vec2 center=vec2(-.06,-.026)+.035*pointer;
       vec2 q=p.xy*zoom+center;
       float edge=1.-smoothstep(.76,1.025,length(q));
+      if(kind<9.)edge*=smoothstep(textEdge,textEdge+.22,q.x);
       a*=edge*smoothstep(.12,.52,distanceToEye);
       float blur=smoothstep(.42,1.53,abs(p.z));
       float hot=smoothstep(.36,1.5,p.z);
@@ -183,7 +221,7 @@
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
   const u={};
-  for(const name of ['t','n','age','density','pointer','spin']) u[name]=gl.getUniformLocation(program,name);
+  for(const name of ['t','n','age','density','pointer','spin','textEdge']) u[name]=gl.getUniformLocation(program,name);
 
   let seed=55246;
   const rand=()=> (seed=seed*16807%2147483647)/2147483647;
@@ -328,34 +366,66 @@
   put([0,0,0],57,pale,1,3);
   put([0,0,0],104,[1,.1,.04],.27,1);
   const count=vertices.length/10;
-  // Instrument Serif Italic, lowercase i. The bundled font's outline lets
-  // the sparks follow the exact contours even before web fonts have loaded.
-  function letter(){
+  // Outlines from the same EB Garamond fonts as the masthead (OFL-garamond.txt).
+  // This small mask is sampled once, independent of the web fonts' load order.
+  function wordmark(){
     const mask=document.createElement('canvas');
-    mask.width=280;
-    mask.height=730;
+    mask.width=1440;
+    mask.height=700;
     const ctx=mask.getContext('2d');
     if(!ctx||typeof Path2D==='undefined')return;
-    ctx.translate(0,12);
-    ctx.fill(new Path2D(
-      'M204 605Q185 605 172.5 618.5Q160 632 160 651Q160 678 176.5 694Q193 710 214 710Q234 710 247.5 697.5Q261 685 261 665Q261 637 244 621Q227 605 204 605Z'+
-      'M122 -10Q89 -10 75 14.5Q61 39 74 95L148 412Q153 434 149.5 446.5Q146 459 131 459Q113 459 91.5 432.5Q70 406 43 332Q39 319 29 319Q14 319 21 337Q43 406 67.5 445Q92 484 117 500Q142 516 163 516Q198 516 212 491.5Q226 467 213 411L139 94Q134 72 137.5 59.5Q141 47 156 47Q174 47 195.5 73.5Q217 100 244 174Q248 187 258 187Q273 187 266 169Q245 101 219.5 61.5Q194 22 169 6Q144 -10 122 -10Z'
-    ));
+    function glyph(x,y,scale,path){
+      ctx.setTransform(scale,0,0,scale,x,y);
+      ctx.fill(new Path2D(path));
+    }
+    glyph(0,16,1,
+      'M48 -5Q35 -5 27 -2Q19 0 19 6Q19 18 52 24Q90 31 110 47Q130 63 130 98V550Q130 585 116 600Q101 615 63 622'+
+      'Q30 628 30 642Q30 648 38 650Q46 653 59 653Q86 653 104 652Q121 651 137 650Q153 650 176 650Q198 650 212 650'+
+      'Q226 651 242 652Q258 653 285 653Q298 653 306 650Q314 648 314 642Q314 635 306 630Q298 625 281 622'+
+      'Q244 615 227 600Q210 585 210 550V98Q210 63 231 47Q252 31 289 24Q306 21 314 17Q322 13 322 6Q322 0 314 -2'+
+      'Q306 -5 293 -5Q266 -5 248 -4Q231 -2 215 -1Q199 0 176 0Q151 0 132 -1Q114 -2 94 -4Q75 -5 48 -5Z');
+    glyph(330,16,1,
+      'M44 -3Q36 -3 30 -1Q24 1 24 8Q24 15 30 18Q37 21 47 24Q61 29 76 36Q90 42 90 62V277Q90 304 84 324'+
+      'Q78 345 52 349Q48 350 46 353Q43 356 43 362Q43 372 51 374Q78 381 94 388Q110 396 122 406Q135 415 153 426'+
+      'Q155 427 157 428Q159 430 162 430Q168 430 168 423Q168 416 166 394Q163 373 163 359Q163 349 165 347H167'+
+      'Q190 369 228 392Q265 414 323 414Q359 414 383 398Q407 383 423 345H426Q458 374 499 394Q540 414 589 414'+
+      'Q622 414 644 394Q666 374 678 342Q689 310 689 275V62Q689 42 703 36Q717 29 732 24Q742 21 748 18Q755 15 755 8'+
+      'Q755 2 750 0Q746 -3 735 -3Q715 -3 704 -2Q693 0 684 1Q674 2 656 2Q639 2 628 1Q617 0 605 -2Q593 -3 573 -3'+
+      'Q564 -3 558 0Q553 2 553 8Q553 16 560 19Q566 22 576 24Q592 28 606 35Q619 42 619 62V272Q619 296 608 318'+
+      'Q597 339 579 353Q561 367 539 367Q514 367 492 361Q471 355 452 340Q424 318 424 268V62Q424 42 439 35'+
+      'Q454 28 469 24Q479 22 486 18Q492 15 492 8Q492 2 487 0Q482 -3 472 -3Q452 -3 440 -2Q429 0 418 1Q408 2 390 2'+
+      'Q373 2 362 1Q351 0 339 -2Q327 -3 307 -3Q299 -3 293 0Q287 2 287 8Q287 16 294 18Q302 21 310 24Q325 29 340 36'+
+      'Q354 42 354 62V272Q354 296 343 318Q332 339 314 353Q296 367 274 367Q249 367 228 361Q206 355 187 340'+
+      'Q160 320 160 268V62Q160 42 174 36Q188 29 203 24Q211 21 218 18Q226 16 226 8Q226 2 220 0Q215 -3 206 -3'+
+      'Q186 -3 174 -2Q163 0 153 1Q143 2 125 2Q108 2 98 1Q87 0 76 -2Q64 -3 44 -3Z');
+    glyph(1131,421,.55,
+      'M63 -16Q57 -16 52 -12Q46 -7 42 0Q38 6 36 14Q35 22 38 28L154 312Q172 356 156 356Q146 356 135 354'+
+      'Q124 351 111 341Q98 331 82 310Q78 306 74 306Q69 307 67 314Q67 320 70 330Q74 339 79 348Q84 358 88 364'+
+      'Q103 387 128 400Q154 413 188 414Q199 414 208 408Q217 403 222 393Q226 383 221 371L155 201Q152 194 156 193'+
+      'Q161 192 164 197Q205 267 248 316Q290 364 329 389Q368 414 398 414Q419 414 434 400Q450 385 454 360'+
+      'Q459 336 445 304L353 86Q338 50 358 50Q370 50 388 59Q405 68 423 80Q441 93 454 104Q468 114 472 118'+
+      'Q473 119 474 119Q474 119 475 119Q478 119 480 116Q483 114 483 110Q483 102 479 96Q453 65 424 40Q394 15 362 0'+
+      'Q331 -14 299 -14Q290 -14 281 -8Q272 -1 268 9Q263 19 268 30Q297 97 326 164Q356 230 382 297Q398 338 393 354'+
+      'Q388 371 374 372Q363 373 348 364Q333 356 314 338Q295 321 273 294Q261 280 241 250Q221 221 196 182'+
+      'Q171 144 144 100Q118 57 94 15Q85 -1 78 -8Q71 -16 63 -16Z');
     const pixels=ctx.getImageData(0,0,mask.width,mask.height).data;
     const previous=seed;
-    for(let i=0;i<55000;i++){
-      const x=rand()*280,y=rand()*730;
-      if(pixels[4*(Math.floor(x)+Math.floor(y)*280)+3]<128)continue;
-      const p=[(x-210)*.00126,(y-669)*.00126,normal()*.038];
+    for(let i=0;i<156000;i++){
+      const x=rand()*mask.width,y=rand()*mask.height;
+      if(pixels[4*(Math.floor(x)+Math.floor(y)*mask.width)+3]<128)continue;
+      const superscript=x>1131;
+      const kind=superscript?10:9;
+      const p=[(x-700)*.0011,(y-341)*.0011,normal()*.037];
       const k=rand(),glint=rand()**6;
-      const hue=glint>.74?pale:palette[i%palette.length];
-      vertices.push(...p,1.42+glint*1.86,...hue,.46+.52*glint,k,9);
-      if(glint>.68)vertices.push(...p,16+rand()*26,...palette[0],.034,k,9);
+      const warmth=superscript?.07:x<330?.57-.46*y/700:.52;
+      const hue=glint>.79?pale:[1,warmth,.72*warmth];
+      vertices.push(...p,1.58+glint*1.69,...hue,.5+.5*glint,k,kind);
+      if(glint>.68)vertices.push(...p,16+rand()*26,...palette[0],.033,k,kind);
     }
     seed=previous;
   }
-  letter();
-  const letterCount=vertices.length/10-count;
+  wordmark();
+  const markCount=vertices.length/10-count;
   const buffer=gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
   gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.STATIC_DRAW);
@@ -393,7 +463,7 @@
         const k=rand();
         seedPoint(p,parent.p,start,duration,rad,heat,alpha,6,k);
         if(gen<3||hot>.86){
-          seedPoint(p,parent.p,start,duration,rad*5.4,.06,gen<3?.48:.1,7,k);
+          seedPoint(p,parent.p,start,duration,rad*5.4,heat,gen<3?.48:.1,7,k);
           if(gen<3)seedPoint(p,parent.p,start,duration,rad*12.,.06,.14,7,k);
         }
         if(gen>5&&hot>.78&&p[2]>.18){
@@ -427,7 +497,7 @@
       gl.drawArrays(gl.POINTS,first,(age>1.42?count:dustEnd)-first);
     }
     if(age<=1.42) gl.drawArrays(gl.POINTS,core,count-core);
-    if(age<1.52&&letterCount) gl.drawArrays(gl.POINTS,count,letterCount);
+    if(age<1.8&&markCount) gl.drawArrays(gl.POINTS,count,markCount);
     if(age>=times[0]){
       bind(chain,true);
       const next=groups.find(g=>g.start>age);
@@ -435,8 +505,9 @@
       gl.drawArrays(gl.POINTS,0,next?next.first:last.first+last.count);
     }
   }
-  const startAge=letterCount?-.48:0;
-  let phase=0, age=reduced.matches?5:startAge, spin=0, targetSpin=0, energy=1.6, power=1.6;
+  const startAge=markCount?-1.26:0;
+  const stillAge=markCount?-.27:5;
+  let phase=0, age=reduced.matches?stillAge:startAge, spin=0, targetSpin=0, energy=1.6, power=1.6;
   let x=0,y=0,tx=0,ty=0,last=0,frame=0,visible=true,paused=reduced.matches,lost=false;
   function render(){
     gl.clear(gl.COLOR_BUFFER_BIT);
@@ -465,6 +536,11 @@
     canvas.width=canvas.height=dim;
     gl.viewport(0,0,dim,dim);
     gl.uniform1f(u.density,dim/825);
+    const rect=canvas.getBoundingClientRect();
+    const intro=stage.querySelector('.intro').getBoundingClientRect();
+    // Fade the spray before it reaches the text in the two-column layout.
+    const sideBySide=intro.right<rect.left+rect.width/2;
+    gl.uniform1f(u.textEdge,sideBySide?2*(intro.right-rect.left)/rect.width-1:-1.3);
     render();
   }
   function tick(now){
@@ -513,7 +589,7 @@
   reduced.addEventListener('change',()=>{
     paused=reduced.matches;
     if(paused&&!lost){
-      age=Math.max(5,age);
+      age=stillAge;
       energy=power=1.6;
       render();
     }
