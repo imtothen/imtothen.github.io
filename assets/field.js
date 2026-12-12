@@ -52,6 +52,10 @@
     vec3 dye(float light){
       return mix(vec3(.60,.031,.069),vec3(1.,.60,.45),light*light*light);
     }
+    vec3 coast(vec3 delta,float life,float speed){
+      float travel=1.-exp(-life*(.92+speed*.6));
+      return travel*(delta*1.4+vec3(.12*delta.y,-.16*delta.x,.19*delta.y));
+    }
     void main(){
       float k=grain.x, kind=grain.y;
       float e=n-1.6;
@@ -68,11 +72,75 @@
       style=kind;
       // The superscript is the origin of the first generation.
       vec2 exponent=vec2(.631,.208);
-      if(kind==11.){
+      if(kind>=12.){
+        // Follow selected sparks from the last generation. Sample earlier
+        // positions for the tails, keeping the water beneath them live.
+        float tail=kind==14. ? 0. : source.w;
+        float when=age-k;
+        float at=when-(.86+.17*step(16.,kind))*tail;
+        float side=origin.w;
+        float join=smoothstep(2.53,3.63,at);
+        float together=smoothstep(3.14,5.96,at);
+        float close=exp(-38.*(when-3.63)*(when-3.63));
+        p+=coast(p-origin.xyz,age-1.544,paint.b);
+        float x=paint.r+(.61-.82*paint.r)*together;
+        float v=paint.g+side*(.014+.045*together);
+        float light;
+        vec3 flow=current(x,v,light);
+        vec3 gap=flow-p;
+        // Two arcs turn into neighbouring paths on one fold of the wave.
+        p+=join*gap;
+        p.xy-=vec2(-gap.y,gap.x)*side*.26*sin(3.14159*join);
+        float focus=paint.a;
+        float visible=smoothstep(2.03,2.63,when)*(1.-smoothstep(4.86,5.96,when));
+        hue=mix(vec3(1.,.11,.035),vec3(1.,.69,.46),focus*(1.-tail));
+        a=visible*focus;
+        if(kind==16.){
+          // The first two trails open out into a fan of fine strands.
+          style=-1.;
+          a*=density*.15*smoothstep(2.62,3.18,at)*(1.-tail*tail);
+        }else if(kind==15.){
+          // Fine flecks slip through the wake, with a wider spread near
+          // the tail. Their offset narrows as the current takes over.
+          float seed=fract(tail*2845.);
+          float spread=(.013+.071*tail)*(.32+.68*seed)*(1.-.81*together);
+          p.xy+=spread*vec2(cos(49.*seed+.93*at),sin(23.*seed+1.64*at));
+          sz=1.24+1.38*seed;
+          style=0.;
+          hue=vec3(1.,.24+.42*seed,.19);
+          a*=smoothstep(2.35,2.76,at)*(.18+.72*seed)*(1.-.66*tail);
+        }else if(kind==14.){
+          // The two cores brighten briefly when they pass one another.
+          style=sz>14.?1.:0.;
+          if(style==1.){
+            hue=vec3(1.,.13,.045);
+            a*=.49+.39*close;
+          }else{
+            hue=mix(hue,vec3(1.,.96,.79),.86);
+            a*=1.43;
+          }
+          sz*=(.44+.56*focus)*(1.+.43*close);
+        }else{
+          a*=smoothstep(2.53,3.03,at)*(1.-tail*tail);
+          if(kind==12.){
+            style=-1.;
+            a*=density*1.46;
+          }else{
+            style=1.;
+            sz=13.*(.49+.51*focus);
+            a*=.17*(1.-tail);
+          }
+        }
+      } else if(kind==11.){
         float light;
         p=current(source.x,source.y,light);
         style=-1.;
-        float form=smoothstep(2.22,4.35,age);
+        // First threads unfurl just behind the moving sparks.
+        float form=1.;
+        if(age<6.19){
+          float arrival=3.4+.82*smoothstep(-.52,.66,source.x)+.47*abs(source.y+.35);
+          form=smoothstep(arrival,arrival+1.33,age);
+        }
         a*=density*form*(.62+1.06*light);
         hue=dye(light);
       } else if(kind>=9.) {
@@ -110,11 +178,10 @@
         float u=clamp(elapsed/grain.x,0.,1.);
         float life=max(0.,elapsed-grain.x);
         float sparkle=exp(-5.4*life);
-        float scatter=1.-exp(-life*(.92+paint.b*.6));
         vec3 delta=p-origin.xyz;
         vec3 side=cross(delta,vec3(.48,.57,1.));
         p=origin.xyz+delta*(u*(1.35-.35*u))+.48*side*sin(3.14159*u);
-        p+=scatter*(delta*1.4+vec3(.12*delta.y,-.16*delta.x,.19*delta.y));
+        p+=coast(delta,life,paint.b);
         // Additional particles at the extreme front of the cloud cross the lens.
         if(kind>=8.){
           flight=smoothstep(.0,1.05,life);
@@ -127,20 +194,36 @@
         hue=mix(vec3(1.,.126,.057),vec3(1.,.83,.67),temperature*(.36+.64*sparkle));
         style=kind==7.?1.:0.;
         if(kind==6.||kind==8.) movement=(1.-u)*.84+flight*(1.-flight)*4.;
-        // Let individual embers drift onto the same sheet at staggered times.
+        // Let the cloud hang for a beat. Nearby sparks then bend together
+        // before the individual folds resolve into the full moving sheet.
         if(age>2.02 && kind!=8.){
-          float settle=smoothstep(2.02,3.81+.63*paint.b,age);
+          float k1=fract(paint.b*2317.), k2=fract(paint.g*1847.);
+          float glint=smoothstep(.96,1.,k2);
+          float settle=1.;
+          if(age<5.98){
+            settle=smoothstep(2.98+.61*k1,4.84+1.14*paint.b,age);
+            float bend=settle*(1.-settle);
+            p.xy=rotate(.87*bend)*p.xy;
+            p.x-=.72*settle*settle;
+            float hold=smoothstep(2.02,2.66,age);
+            if(kind==6.){
+              a*=1.+hold*(.62+3.2*glint);
+              sz*=1.+hold*(.18+.66*glint);
+              // Selected sparks hand off to the brighter trail heads.
+              if(paint.r<0.)a*=1.-smoothstep(2.03,2.63,age+paint.r+1.);
+            }else{
+              a*=1.-.75*hold;
+            }
+          }
           float x=(paint.b-.5)*2.49;
           float v=2.*sqrt(paint.g)-1.;
           float light;
           vec3 to=current(x,v,light);
-          float k1=fract(paint.b*2317.), k2=fract(paint.g*1847.);
           float lift=pow(k1,7.);
           to.y+=lift*.91*(k2-.46)+.005*sin(k2*23.);
           to.z+=lift*.35*(k2-.48);
           p=mix(p,to,settle);
           hue=mix(hue,dye(light),settle);
-          float glint=smoothstep(.96,1.,k2);
           float opacity=(.111+.182*light+.4*glint)*(.82+.18*sin(25.*k1+1.22*t));
           float size=1.41+glint*1.85;
           // Only a subset of the sparks needs a soft halo. Shrink the others
@@ -148,7 +231,7 @@
           if(kind==7.){
             float glow=step(.51,fract(paint.b*149.));
             size=glow*(37.+48.*k1);
-            opacity=glow*(.097+.09*glint);
+            opacity=glow*(.097+.09*glint)*settle*settle;
           }
           sz=mix(sz,size,settle);
           a=mix(a,opacity,settle);
@@ -194,7 +277,7 @@
         hue=mix(hue,vec3(1.,.66,.46),.38*flash);
         if(kind<0.)a*=density;
       }
-      if(kind<6.)a*=1.-tide;
+      if(kind<6.)a*=1.-smoothstep(2.02,2.96,age);
       // An orbiting perspective camera with a short forward push at ignition.
       float yaw=.38*pointer.x+.255*sin(.54*t)-.26*(1.-drift)+.13*crest;
       float pitch=.31*pointer.y+.15*cos(.48*t)-.1*crest;
@@ -211,7 +294,7 @@
       vec2 center=vec2(-.06,-.026)+.035*pointer;
       vec2 q=p.xy*zoom+center;
       float edge=1.-smoothstep(.76,1.025,length(q));
-      if(kind<9.||kind==11.)edge*=smoothstep(textEdge,textEdge+.22,q.x);
+      if(kind<9.||kind>=11.)edge*=smoothstep(textEdge,textEdge+.22,q.x);
       a*=edge*smoothstep(.12,.52,distanceToEye);
       float blur=smoothstep(.42,1.53,abs(p.z));
       float hot=smoothstep(.36,1.5,p.z);
@@ -536,6 +619,57 @@
     parents=children;
   }
   parents=[];
+  // Choose real eighth generation sparks by position. Keep their endpoint,
+  // parent and speed so their first few frames coincide with the explosion.
+  const pairStart=seeds.length/stride;
+  const lastStart=groups[groups.length-1].first*stride;
+  const paths=[];
+  function pair(upper,lower,x,v,delay,weight){
+    for(const side of [1,-1]){
+      const [cx,cy]=side>0?upper:lower;
+      let best=Infinity, match;
+      for(let i=lastStart;i<pairStart*stride;i+=stride){
+        if(seeds[i+9]!==6||seeds[i+4]<0)continue;
+        const d=(seeds[i]-cx)**2+(seeds[i+1]-cy)**2+(seeds[i+2]-.07)**2;
+        if(d<best){best=d;match=i;}
+      }
+      seeds[match+4]=-1-delay;
+      paths.push({match,x,v,delay,weight,side});
+    }
+  }
+  pair([-.59,.18],[-.58,-.53],-.19,-.48,0,1);
+  pair([-.58,.56],[-.53,.01],-.29,.72,.58,.62);
+  pair([-.22,.28],[-.16,-.50],-.032,.21,.85,.53);
+  pair([-.79,-.12],[-.71,-.56],-.58,-.53,.96,.44);
+  pair([.25,.46],[.26,-.32],.14,.47,1.06,.47);
+  const pathSeed=seed;
+  const steps=96;
+  function trace(path,sample,kind,opacity){
+    const {match:i,x,v,delay,side}=path;
+    seeds.push(seeds[i],seeds[i+1],seeds[i+2],sample,x,v,seeds[i+6],opacity,
+               delay,kind,seeds[i+10],seeds[i+11],seeds[i+12],side);
+  }
+  function filament(path,kind){
+    trace(path,0,kind,0);
+    for(let j=0;j<=steps;j++)trace(path,j/steps,kind,path.weight);
+  }
+  for(const path of paths){
+    filament(path,12);
+    for(let j=0;j<9;j++){
+      filament({...path,delay:path.delay+.14*rand(),
+                v:path.v+.15*normal(),x:path.x+.067*normal()},16);
+    }
+  }
+  const glowStart=seeds.length/stride;
+  for(const path of paths){
+    for(let j=0;j<steps;j++)trace(path,j/steps,13,path.weight);
+    trace(path,58,14,path.weight);
+    trace(path,16,14,path.weight);
+    trace(path,7.5,14,path.weight);
+    for(let j=0;j<164;j++)trace(path,rand(),15,path.weight);
+  }
+  seed=pathSeed;
+  const glowCount=seeds.length/stride-glowStart;
   const chain=gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER,chain);
   gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(seeds),gl.STATIC_DRAW);
@@ -552,19 +686,23 @@
   }
   function draw(){
     bind(buffer,false);
-    if(age>.76&&age<4.05){
+    if(age>.76&&age<2.96){
       gl.drawArrays(gl.LINE_STRIP,0,lines);
       const first=age>1.08&&age<2.75?lines:gasStart;
       gl.drawArrays(gl.POINTS,first,(age>1.42?count:dustEnd)-first);
     }
     if(age<=1.42) gl.drawArrays(gl.POINTS,core,count-core);
     if(age<1.8&&markCount) gl.drawArrays(gl.POINTS,count,markCount);
-    if(age>2.22)gl.drawArrays(gl.LINE_STRIP,threadStart,threadCount);
+    if(age>3.4)gl.drawArrays(gl.LINE_STRIP,threadStart,threadCount);
     if(age>=times[0]){
       bind(chain,true);
       const next=groups.find(g=>g.start>age);
       const last=groups[groups.length-1];
       gl.drawArrays(gl.POINTS,0,next?next.first:last.first+last.count);
+      if(age>2.03&&age<7.16){
+        gl.drawArrays(gl.LINE_STRIP,pairStart,glowStart-pairStart);
+        gl.drawArrays(gl.POINTS,glowStart,glowCount);
+      }
     }
   }
   const startAge=markCount?-1.26:0;
