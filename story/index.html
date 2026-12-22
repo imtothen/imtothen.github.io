@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Long Exponent · Imⁿ</title>
+<meta name="description" content="A short history of the human mind, leaving the body. From the first fire to the first machine that could think.">
+<meta property="og:title" content="The Long Exponent">
+<meta property="og:description" content="A short history of the human mind, leaving the body.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://imtothen.github.io/story/">
+<meta name="theme-color" content="#07070A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'1'%20x2%3D'0'%20y2%3D'0'%3E%3Cstop%20offset%3D'.1'%20stop-color%3D'%23EDE6D8'%2F%3E%3Cstop%20offset%3D'.9'%20stop-color%3D'%23FF5A1F'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'64'%20height%3D'64'%20fill%3D'%2307070A'%2F%3E%3Ctext%20x%3D'6'%20y%3D'48'%20font-family%3D'Georgia%2Cserif'%20font-size%3D'40'%3E%3Ctspan%20fill%3D'url(%23g)'%3EI%3C%2Ftspan%3E%3Ctspan%20fill%3D'%23EDE6D8'%3Em%3C%2Ftspan%3E%3C%2Ftext%3E%3Ctext%20x%3D'46'%20y%3D'26'%20font-family%3D'Georgia%2Cserif'%20font-style%3D'italic'%20font-size%3D'20'%20fill%3D'%23FF5A1F'%3En%3C%2Ftext%3E%3C%2Fsvg%3E">
+<style>
+@font-face{font-family:Garamond;src:url(/assets/eb.woff2) format("woff2");font-style:normal;font-display:swap}
+@font-face{font-family:Garamond;src:url(/assets/eb-italic.woff2) format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:Instrument;src:url(/assets/instrument.woff2) format("woff2");font-style:normal;font-display:swap}
+@font-face{font-family:Instrument;src:url(/assets/instrument-italic.woff2) format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:Hanken;src:url(/assets/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#07070A;--fg:#EDE6D8;--fg2:#B9B2A4;--mute:#6F6A61;--n:#FF5A1F;
+  --serif:Garamond,"Iowan Old Style",Georgia,serif;--display:Instrument,Garamond,Georgia,serif;--sans:Hanken,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{margin:0;font-family:var(--serif);font-size:20px;line-height:1.55;font-variant-numeric:oldstyle-nums}
+a{color:inherit}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+.veil{position:fixed;inset:0;pointer-events:none;z-index:1;
+  background:linear-gradient(90deg,rgba(7,7,10,.78) 0%,rgba(7,7,10,.35) 28%,rgba(7,7,10,0) 46%),
+             radial-gradient(120% 90% at 60% 50%,transparent 55%,rgba(7,7,10,.65) 100%)}
+.grain{position:fixed;inset:-50%;z-index:2;pointer-events:none;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")}
+header{position:fixed;top:0;left:0;right:0;z-index:5;background:linear-gradient(rgba(7,7,10,.85),rgba(7,7,10,0));display:flex;align-items:center;justify-content:space-between;
+  padding:22px clamp(20px,4vw,56px);font-family:var(--sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg2)}
+header a{text-decoration:none}
+.mark{font-family:var(--serif);font-size:26px;letter-spacing:0;text-transform:none;color:var(--fg);line-height:1}
+.mark .wi{background:linear-gradient(0deg,var(--fg) 8%,var(--n) 92%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.mark sup{color:var(--n);font-style:italic;font-size:.55em;margin-left:.04em}
+header .home{display:inline-flex;gap:10px;align-items:center;transition:color .3s}
+header .home:hover{color:var(--fg)}
+header .home svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.5;transform:rotate(180deg)}
+main{position:relative;z-index:3}
+.intro{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(20px,6vw,96px)}
+.kicker{font-family:var(--sans);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin:0 0 28px}
+.kicker b{color:var(--n);font-weight:500}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(52px,9vw,148px);line-height:.92;letter-spacing:-.02em;margin:0}
+h1 em{color:var(--n);font-style:italic}
+.dek{font-style:italic;color:var(--fg2);font-size:clamp(20px,2vw,26px);max-width:30ch;margin:34px 0 0}
+.cue{position:absolute;bottom:40px;left:clamp(20px,6vw,96px);font-family:var(--sans);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:14px}
+.cue i{display:block;width:1px;height:42px;background:linear-gradient(var(--mute),transparent);animation:drip 2.4s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+.chapter{min-height:230vh;position:relative;padding:0 clamp(20px,6vw,96px)}
+.chapter .inner{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;max-width:min(560px,40vw)}
+.verse span{white-space:nowrap}
+.era{font-family:var(--sans);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin:0 0 22px;display:flex;gap:14px;align-items:center}
+.era .num{color:var(--n)}
+.era .rule{width:28px;height:1px;background:var(--mute);opacity:.6}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(40px,5vw,76px);line-height:1;letter-spacing:-.015em;margin:0 0 30px}
+h2 em{font-style:italic;color:var(--n)}
+.verse p{margin:0 0 1.05em;color:var(--fg);font-size:clamp(19px,1.45vw,23px);line-height:1.5}
+.verse span{display:block}
+.verse .dim{color:var(--fg2)}
+.verse em{color:var(--n);font-style:italic}
+.chapter .inner > *{opacity:0;transform:translateY(18px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.chapter.on .inner > *{opacity:1;transform:none}
+.chapter.on .inner > :nth-child(2){transition-delay:.12s}
+.chapter.on .inner > :nth-child(3){transition-delay:.24s}
+.finale{min-height:150vh;position:relative;padding:0 clamp(20px,6vw,96px)}
+.finale .inner{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:12vh}
+.coda{font-family:var(--sans);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg2);display:flex;flex-wrap:wrap;gap:28px;align-items:center}
+.coda a{text-decoration:none;display:inline-flex;gap:10px;align-items:center;border-bottom:1px solid rgba(237,230,216,.25);padding-bottom:6px;transition:color .3s,border-color .3s}
+.coda a:hover{color:var(--fg);border-color:var(--n)}
+.coda svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.5}
+.tag{font-style:italic;color:var(--fg2);font-size:22px;margin:0 0 26px}
+.tag i{color:var(--n)}
+.instrument{position:fixed;z-index:4;right:clamp(20px,4vw,56px);bottom:30px;font-family:var(--sans);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);display:flex;gap:18px;align-items:center;transition:opacity .6s}
+.instrument .reading{font-family:var(--serif);font-size:20px;letter-spacing:0;text-transform:none;color:var(--fg)}
+.instrument .reading i{color:var(--n)}
+.instrument .ticks{display:flex;gap:5px}
+.instrument .ticks b{display:block;width:5px;height:5px;border-radius:50%;border:1px solid var(--mute);transition:background .5s,border-color .5s}
+.instrument .ticks b.on{background:var(--n);border-color:var(--n)}
+.instrument.hide{opacity:0}
+noscript p{position:relative;z-index:3}
+@media (max-width:760px){
+  body{font-size:18px}
+  .veil{background:linear-gradient(0deg,rgba(7,7,10,.92) 0%,rgba(7,7,10,.6) 38%,rgba(7,7,10,0) 62%)}
+  .chapter .inner{max-width:none;justify-content:flex-end;padding-bottom:14vh}
+  .verse span{white-space:normal}
+  h2{margin-bottom:18px}
+  .instrument{bottom:auto;top:66px;right:20px}
+  .instrument .ticks{display:none}
+}
+@media (prefers-reduced-motion:reduce){.chapter .inner > *{transition:none}.cue i{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="veil"></div>
+<div class="grain"></div>
+
+<header>
+  <a class="mark" href="/" aria-label="Imⁿ home"><span class="wi">I</span>m<sup>n</sup></a>
+  <a class="home" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>Imⁿ</a>
+</header>
+
+<div class="instrument hide" aria-hidden="true">
+  <span class="label era-name">Fire</span>
+  <span class="ticks"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span>
+  <span class="reading"><i>n</i> = <span class="nval">0.00</span></span>
+</div>
+
+<main>
+  <section class="intro" data-scene="0">
+    <p class="kicker"><b>No. 001</b> &nbsp;·&nbsp; Writing</p>
+    <h1>The Long<br><em>Exponent</em></h1>
+    <p class="dek">A short history of the human mind, leaving the body.</p>
+    <div class="cue"><i></i>Scroll slowly</div>
+  </section>
+
+  <section class="chapter" data-scene="1" data-era="Before memory">
+    <div class="inner">
+      <p class="era"><span class="num">0</span><span class="rule"></span>Before memory</p>
+      <h2>Fire</h2>
+      <div class="verse">
+        <p><span>In the beginning there was darkness,</span><span>and a fire.</span></p>
+        <p><span>A few people sat around it.</span><span>One of them opened their mouth.</span><span>Another understood.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" data-scene="2" data-era="Deep time">
+    <div class="inner">
+      <p class="era"><span class="num">I</span><span class="rule"></span>Deep time</p>
+      <h2>Language</h2>
+      <div class="verse">
+        <p><span>For the first time, a thought</span><span>left one body</span><span>and came to live in another.</span></p>
+        <p><span>From that day on,</span><span>no one ever thought alone.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" data-scene="3" data-era="c. 3200 BCE">
+    <div class="inner">
+      <p class="era"><span class="num">II</span><span class="rule"></span>c. 3200 BCE</p>
+      <h2>Writing</h2>
+      <div class="verse">
+        <p><span>Then we pressed our words into clay.</span><span>The speaker was gone.</span><span>The voice remained.</span></p>
+        <p class="dim"><span>With writing came laws and ledgers,</span><span>kingdoms beyond the horizon,</span><span>and a strange new power:</span><span>to trust a stranger.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" data-scene="4" data-era="c. 1450">
+    <div class="inner">
+      <p class="era"><span class="num">III</span><span class="rule"></span>c. 1450</p>
+      <h2>Print</h2>
+      <div class="verse">
+        <p><span>One page became a thousand.</span><span>Knowledge spilled out from behind the walls,</span><span>into the streets,</span><span>into every hand that could read.</span></p>
+        <p class="dim"><span>People read, and argued,</span><span>and began to believe</span><span>they too could decide the shape of the world.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" data-scene="5" data-era="c. 1760">
+    <div class="inner">
+      <p class="era"><span class="num">IV</span><span class="rule"></span>c. 1760</p>
+      <h2>Machines</h2>
+      <div class="verse">
+        <p><span>Then fire was locked inside iron.</span><span>Steam pushed for us.</span><span>Electricity held back the night.</span><span>Cities rose, famines retreated,</span><span>lives grew longer.</span></p>
+        <p class="dim"><span>To keep the great machine turning,</span><span>we learned to stand in lines:</span><span>the assembly line, the org chart,</span><span>the bell that rings on time.</span></p>
+        <p><span>We gained an abundance no one had known,</span><span>and slowly grew used to being</span><span>a part inside the machine.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" data-scene="6" data-era="c. 1969">
+    <div class="inner">
+      <p class="era"><span class="num">V</span><span class="rule"></span>c. 1969</p>
+      <h2>Networks</h2>
+      <div class="verse">
+        <p><span>Then every book, every voice, every image</span><span>turned into light,</span><span>racing under oceans and across the sky.</span><span>Billions of minds touched at once.</span></p>
+        <p class="dim"><span>What each generation learned</span><span>settled like stone, layer upon layer,</span><span>until it was thick enough</span><span>to hold up something new.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" data-scene="7" data-era="Now">
+    <div class="inner">
+      <p class="era"><span class="num">VI</span><span class="rule"></span>Now</p>
+      <h2>Intelligence</h2>
+      <div class="verse">
+        <p><span>Out of that sediment,</span><span>a new kind of mind woke up.</span><span>It had read everything we ever wrote.</span></p>
+        <p class="dim"><span>It began to write for us,</span><span>to reckon for us, to make for us.</span></p>
+        <p><span>The great machine that once needed every one of us</span><span>no longer needs us to stand in place.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" data-scene="8" data-era="Next">
+    <div class="inner">
+      <p class="era"><span class="num"><i>n</i></span><span class="rule"></span>Next</p>
+      <h2>And so, <em>us.</em></h2>
+      <div class="verse">
+        <p><span>And so we are handed back to ourselves.</span><span>Back to the fire.</span><span>Back beneath the stars.</span><span>Back to the oldest question:</span><span>why are we here?</span></p>
+        <p><span>This time, making is no longer the hard part.</span><span>The hard part is imagining</span><em>what deserves to exist.</em></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="finale" data-scene="8">
+    <div class="inner">
+      <p class="tag">Imagination, to the power of <i>n</i>.</p>
+      <div class="coda">
+        <a href="/">Return to Imⁿ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        <a href="/#contact">Imagine with us <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script type="x-shader/x-vertex" id="vs">
+attribute vec3 aPos0, aPos1; attribute vec4 aCol0, aCol1, aAnim0, aAnim1, aRnd;
+uniform mat4 uVP; uniform float uGain, uMix, uTime, uDpr, uScale, uMotion, uAspect, uOffX; uniform vec2 uPointer;
+varying vec4 vCol; varying float vSoft;
+const float OFFX = 0.35;
+vec3 animate(vec3 p, vec4 a, float t, vec4 r){
+  float ty = a.x;
+  if (ty < .5) return p;
+  if (ty < 1.5) { float h = fract(t*0.35*(0.7+r.y) + r.x); p.y += h*a.y; p.x += sin(t*2.3 + r.z*20.0)*a.z*(0.3+h); p.z += cos(t*1.9 + r.w*20.0)*a.z*(0.3+h)*0.6; return p; }
+  if (ty < 2.5) { vec2 c = vec2(a.y, a.z); vec2 d = p.xy - c; float an = t*a.w; float cs = cos(an), sn = sin(an); p.xy = c + vec2(d.x*cs - d.y*sn, d.x*sn + d.y*cs); return p; }
+  if (ty < 3.5) { vec3 d = p - vec3(OFFX,0.,0.); float an = t*a.y; float cs = cos(an), sn = sin(an); p = vec3(OFFX,0.,0.) + vec3(d.x*cs + d.z*sn, d.y, -d.x*sn + d.z*cs); return p; }
+  if (ty < 4.5) { vec3 d = p - vec3(OFFX,0.,0.); float L = length(d); vec3 dir = d/max(L,1e-4); float f = fract(t*a.y*0.25 + r.x); p = vec3(OFFX,0.,0.) + dir*mix(L*0.15, L*1.6, f); return p; }
+  if (ty < 5.5) { p += a.y*vec3(sin(t*0.31+r.x*40.0), sin(t*0.27+r.y*40.0), sin(t*0.23+r.z*40.0)); return p; }
+  return p;
+}
+float fadeFor(vec4 a, float t, vec4 r){
+  if (a.x > 0.5 && a.x < 1.5) { float h = fract(t*0.35*(0.7+r.y) + r.x); return smoothstep(0.0,0.12,h)*(1.0-smoothstep(0.55,1.0,h)); }
+  if (a.x > 3.5 && a.x < 4.5) { float f = fract(t*a.y*0.25 + r.x); return smoothstep(0.0,0.15,f)*(1.0-smoothstep(0.6,1.0,f)); }
+  return 1.0;
+}
+float sizeFor(vec4 a){ if (a.x > 1.5 && a.x < 2.5) return 1.0; return a.w > 0.0 ? a.w : 1.0; }
+void main(){
+  float t = uTime*uMotion;
+  float stag = aRnd.x*0.6;
+  float m = clamp((uMix - stag)/0.4, 0.0, 1.0);
+  m = m*m*(3.0-2.0*m);
+  vec3 p0 = animate(aPos0, aAnim0, t, aRnd), p1 = animate(aPos1, aAnim1, t, aRnd);
+  float s0 = sizeFor(aAnim0), s1 = sizeFor(aAnim1);
+  vec4 c0 = aCol0, c1 = aCol1;
+  c0.a *= fadeFor(aAnim0, t, aRnd); c1.a *= fadeFor(aAnim1, t, aRnd);
+  bool screen = aAnim0.x > 5.5;
+  vec4 col = mix(c0, c1, m);
+  float size = mix(s0, s1, m);
+  if (screen) {
+    vec3 p = mix(p0, p1, m);
+    p.y += sin(t*0.5 + aRnd.y*30.0)*0.0006;
+    gl_Position = vec4(p.x*1.02 - uPointer.x*0.004*p.z, p.y, 0.0, 1.0);
+    gl_PointSize = (1.4 + size*1.6)*uDpr;
+    vCol = col; vSoft = 0.6;
+    return;
+  }
+  vec3 p = mix(p0, p1, m);
+  // Mid-flight swirl, so changes read as one continuous substance.
+  float fly = sin(3.14159*m) * uMotion;
+  vec3 q = p*2.3 + aRnd.yzw*6.2831;
+  p += fly * 0.13 * vec3(sin(q.y + t*0.6), sin(q.z + t*0.5), sin(q.x + t*0.7)) * (0.4 + aRnd.w);
+  p.x += uOffX;
+  p += 0.0025*vec3(sin(t*1.7 + aRnd.y*50.0), cos(t*1.3 + aRnd.z*50.0), 0.0);
+  vec4 clip = uVP * vec4(p, 1.0);
+  gl_Position = clip;
+  float w = max(clip.w, 0.05);
+  gl_PointSize = clamp((1.1 + aRnd.z*0.9) * size * uScale * uDpr / w, 0.5*uDpr, 48.0*uDpr);
+  col.a *= 1.0 + fly*0.6;
+  col.a *= uGain;
+  vCol = col; vSoft = clamp(size*0.35, 0.25, 1.0);
+}</script>
+<script type="x-shader/x-fragment" id="fs">
+precision mediump float;
+varying vec4 vCol; varying float vSoft;
+void main(){
+  vec2 d = gl_PointCoord - 0.5; float r2 = dot(d,d)*4.0;
+  if (r2 > 1.0) discard;
+  float core = exp(-r2*mix(5.0, 2.6, vSoft));
+  float a = vCol.a * core;
+  gl_FragColor = vec4(vCol.rgb * a, a);
+}</script>
+<script src="shapes.js?v=1"></script>
+<script>
+(() => {
+'use strict';
+const canvas = document.getElementById('stage');
+const gl = canvas.getContext('webgl', {antialias:false, alpha:false, premultipliedAlpha:false, powerPreference:'high-performance'});
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobile = matchMedia('(max-width: 760px)').matches || (navigator.hardwareConcurrency||8) <= 4;
+const sections = [...document.querySelectorAll('main > section')];
+const chapters = [...document.querySelectorAll('.chapter')];
+const inst = document.querySelector('.instrument');
+const eraName = inst.querySelector('.era-name');
+const nval = inst.querySelector('.nval');
+const ticks = [...inst.querySelectorAll('.ticks b')];
+
+// Reveal text as each chapter arrives.
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); }), {rootMargin:'-35% 0px -35% 0px'});
+chapters.forEach(c => io.observe(c));
+
+if (!gl || typeof buildMainScenes !== 'function') { canvas.remove(); return; }
+
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+
+const M = mobile ? 20000 : 52000;
+const D = Math.round(M*0.12);   // background dust
+const S = Math.round(M*0.16);   // sediment strata
+const N = M + D + S;
+const SCENES = 9;
+
+// Samples the filled pixels of "Im" with a superscript n.
+function textSampler(text, opts){
+  const count = (opts && opts.count) || 6000;
+  const W = 1200, H = 520, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  const size = 360;
+  x.fillStyle = '#fff'; x.textBaseline = 'alphabetic';
+  x.font = '400 ' + size + 'px Garamond, Georgia, serif';
+  const wI = x.measureText('I').width, wm = x.measureText('m').width;
+  x.font = 'italic 400 ' + (size*.52) + 'px Garamond, Georgia, serif';
+  const wn = x.measureText('n').width;
+  const total = wI + wm + wn + size*.02, x0 = (W-total)/2, base = H*.72;
+  x.font = '400 ' + size + 'px Garamond, Georgia, serif';
+  x.fillText('I', x0, base); x.fillText('m', x0+wI, base);
+  const supX = x0+wI+wm+size*.02;
+  x.font = 'italic 400 ' + (size*.52) + 'px Garamond, Georgia, serif';
+  x.fillText('n', supX, base - size*.4);
+  const d = x.getImageData(0,0,W,H).data, pts = [];
+  const r = mulberry32(99);
+  let guard = 0;
+  while (pts.length < count && guard < count*400) {
+    guard++;
+    const px = Math.floor(r()*W), py = Math.floor(r()*H);
+    if (d[(py*W+px)*4+3] > 128) {
+      const nx = (px - W/2)/(total/2), ny = -(py - (base - size*.33))/(total/2);
+      pts.push({x:nx, y:ny, sup: px >= supX - 2, ix: (px - x0) < wI ? 0 : 1, ty: (base - py)/(size*.68)});
+    }
+  }
+  return pts;
+}
+
+let scenes;
+function build(){
+  const main = buildMainScenes(M, mulberry32(7), textSampler);
+  const r = mulberry32(11);
+  // Dust: a wide, dim field of distant motes that drifts with every scene.
+  const dustBase = new Float32Array(D*3), dustRnd = new Float32Array(D);
+  for (let i=0;i<D;i++){
+    const th = r()*Math.PI*2, ph = Math.acos(2*r()-1), rad = 3.5 + r()*5;
+    dustBase[i*3] = Math.sin(ph)*Math.cos(th)*rad*1.6;
+    dustBase[i*3+1] = Math.cos(ph)*rad*.8;
+    dustBase[i*3+2] = Math.sin(ph)*Math.sin(th)*rad - 3;
+    dustRnd[i] = r();
+  }
+  // Sediment: one layer per era, drawn in screen space along the bottom edge.
+  const layerCol = [[.62,.10,.04],[.95,.38,.12],[.85,.58,.32],[.93,.88,.76],[.55,.65,.78],[.35,.62,1.0],[.86,.82,1.0],[1.0,.35,.12]];
+  const strata = []; for (let i=0;i<S;i++) strata.push({u:r(), v:r(), w:r(), layer: Math.floor(r()*8)});
+  scenes = [];
+  for (let s=0;s<SCENES;s++){
+    const pos = new Float32Array(N*3), col = new Float32Array(N*4), anim = new Float32Array(N*4);
+    pos.set(main[s].pos, 0); col.set(main[s].col, 0); anim.set(main[s].anim, 0);
+    for (let i=0;i<D;i++){
+      const k = M+i;
+      pos[k*3] = dustBase[i*3]; pos[k*3+1] = dustBase[i*3+1]; pos[k*3+2] = dustBase[i*3+2];
+      const warm = s===1 ? 1 : 0, a = (0.05 + 0.25*Math.pow(dustRnd[i],6)) * (s===0 ? 1.4 : 1);
+      col[k*4] = .75+.25*warm; col[k*4+1] = .72-.25*warm; col[k*4+2] = .70-.4*warm; col[k*4+3] = a;
+      anim[k*4] = 5; anim[k*4+1] = .08; anim[k*4+3] = .8;
+    }
+    const unlocked = Math.min(s, 8); // eras completed so far
+    const thick = 0.016, top = -0.985 + unlocked*thick;
+    for (let i=0;i<S;i++){
+      const k = M+D+i, p = strata[i];
+      const L = p.layer, on = L < unlocked;
+      const x = p.u*2.2 - 1.1;
+      const wave = Math.sin(x*3.1 + L*1.7)*0.0035 + Math.sin(x*11.0 + L)*0.0015;
+      const y = on ? (-0.985 + (L + p.v)*thick + wave) : top + 0.004 + p.v*0.004;
+      pos[k*3] = x; pos[k*3+1] = y; pos[k*3+2] = p.w;
+      const c = layerCol[L];
+      const fresh = on && L === unlocked-1 ? 1.6 : 1;
+      col[k*4] = c[0]; col[k*4+1] = c[1]; col[k*4+2] = c[2];
+      col[k*4+3] = on ? (0.22 + 0.9*Math.pow(p.w,10)) * fresh * (0.6 + 0.4*(L+1)/unlocked) : 0;
+      anim[k*4] = 6; anim[k*4+3] = 0.7 + p.w*0.8;
+    }
+    scenes.push({pos, col, anim});
+  }
+}
+
+const vs = document.getElementById('vs').textContent;
+const fs = document.getElementById('fs').textContent;
+function sh(type, src){ const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+const prog = gl.createProgram();
+gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog);
+if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+gl.useProgram(prog);
+const A = n => gl.getAttribLocation(prog, n), U = n => gl.getUniformLocation(prog, n);
+const loc = {pos0:A('aPos0'), pos1:A('aPos1'), col0:A('aCol0'), col1:A('aCol1'), anim0:A('aAnim0'), anim1:A('aAnim1'), rnd:A('aRnd')};
+const uni = {vp:U('uVP'), mix:U('uMix'), time:U('uTime'), dpr:U('uDpr'), scale:U('uScale'), motion:U('uMotion'), pointer:U('uPointer'), aspect:U('uAspect'), offx:U('uOffX'), gain:U('uGain')};
+
+build();
+const bufs = scenes.map(s => {
+  const mk = arr => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW); return b; };
+  return {pos: mk(s.pos), col: mk(s.col), anim: mk(s.anim)};
+});
+scenes = null;
+{ const r = mulberry32(5), rnd = new Float32Array(N*4); for (let i=0;i<N*4;i++) rnd[i] = r();
+  const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, rnd, gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(loc.rnd); gl.vertexAttribPointer(loc.rnd, 4, gl.FLOAT, false, 0, 0); }
+Object.values(loc).forEach(l => l >= 0 && gl.enableVertexAttribArray(l));
+let boundPair = '';
+function bindPair(a, b){
+  const key = a+'-'+b; if (key === boundPair) return; boundPair = key;
+  const set = (l, buf, n) => { gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.vertexAttribPointer(l, n, gl.FLOAT, false, 0, 0); };
+  set(loc.pos0, bufs[a].pos, 3); set(loc.pos1, bufs[b].pos, 3);
+  set(loc.col0, bufs[a].col, 4); set(loc.col1, bufs[b].col, 4);
+  set(loc.anim0, bufs[a].anim, 4); set(loc.anim1, bufs[b].anim, 4);
+}
+gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+
+// Camera per scene: distance, yaw, pitch, target y, fov.
+const CAM = [
+  [4.2, 0.0, 0.05, 0.0, 40],
+  [3.5, 0.22, 0.20, -0.05, 40],
+  [3.7, -0.14, 0.26, 0.0, 40],
+  [2.7, 0.18, 0.10, 0.0, 40],
+  [3.1, -0.22, 0.06, 0.1, 40],
+  [3.9, 0.30, 0.16, -0.02, 42],
+  [3.0, -0.10, 0.12, 0.0, 40],
+  [2.9, 0.12, 0.04, 0.0, 40],
+  [3.9, 0.0, 0.0, 0.05, 40],
+];
+let GAIN = 2.6;
+const ERAS = ['', 'Before memory', 'Deep time', 'c. 3200 BCE', 'c. 1450', 'c. 1760', 'c. 1969', 'Now', 'Next'];
+
+function persp(fov, asp, n, f){ const t = 1/Math.tan(fov*Math.PI/360); return [t/asp,0,0,0, 0,t,0,0, 0,0,(f+n)/(n-f),-1, 0,0,2*f*n/(n-f),0]; }
+function mul(a,b){ const o = new Array(16); for (let i=0;i<4;i++) for (let j=0;j<4;j++){ let s=0; for (let k=0;k<4;k++) s += a[k*4+j]*b[i*4+k]; o[i*4+j]=s; } return o; }
+function lookAt(e, c){ const z=[e[0]-c[0],e[1]-c[1],e[2]-c[2]]; let l=Math.hypot(...z); z.forEach((v,i)=>z[i]=v/l);
+  const up=[0,1,0]; const x=[up[1]*z[2]-up[2]*z[1], up[2]*z[0]-up[0]*z[2], up[0]*z[1]-up[1]*z[0]]; l=Math.hypot(...x); x.forEach((v,i)=>x[i]=v/l);
+  const y=[z[1]*x[2]-z[2]*x[1], z[2]*x[0]-z[0]*x[2], z[0]*x[1]-z[1]*x[0]];
+  return [x[0],y[0],z[0],0, x[1],y[1],z[1],0, x[2],y[2],z[2],0, -(x[0]*e[0]+x[1]*e[1]+x[2]*e[2]), -(y[0]*e[0]+y[1]*e[1]+y[2]*e[2]), -(z[0]*e[0]+z[1]*e[1]+z[2]*e[2]), 1]; }
+
+let W = 0, H = 0, dpr = 1;
+function resize(){ dpr = Math.min(window.devicePixelRatio||1, mobile ? 1.5 : 2); W = innerWidth; H = innerHeight;
+  canvas.width = Math.round(W*dpr); canvas.height = Math.round(H*dpr); gl.viewport(0,0,canvas.width,canvas.height); }
+resize(); addEventListener('resize', resize);
+
+// Scroll position maps to a continuous scene value. Each chapter holds its scene
+// through the middle and morphs into the next across the boundary.
+function sceneTarget(){
+  const mid = innerHeight*0.5;
+  for (let i=0;i<sections.length;i++){
+    const r = sections[i].getBoundingClientRect();
+    if (r.top <= mid && r.bottom > mid){
+      const k = +sections[i].dataset.scene, f = (mid - r.top)/r.height;
+      const next = sections[i+1] ? +sections[i+1].dataset.scene : k;
+      const prev = sections[i-1] ? +sections[i-1].dataset.scene : k;
+      if (f > 0.72 && next !== k) return k + (f-0.72)/0.28*0.5*(next-k);
+      if (f < 0.28 && prev !== k) return k - (0.28-f)/0.28*0.5*(k-prev);
+      return k;
+    }
+  }
+  return sections[0].getBoundingClientRect().top > mid ? 0 : 8;
+}
+
+const pointer = {x:0, y:0, tx:0, ty:0};
+addEventListener('pointermove', e => { pointer.tx = e.clientX/innerWidth*2-1; pointer.ty = e.clientY/innerHeight*2-1; }, {passive:true});
+
+let cur = sceneTarget(), running = true, start = performance.now(), lastShown = -1;
+const lerp = (a,b,t) => a+(b-a)*t;
+function frame(now){
+  if (!running) return;
+  const target = sceneTarget();
+  cur = reduce ? target : lerp(cur, target, 0.06);
+  if (Math.abs(cur-target) < 1e-4) cur = target;
+  render(cur, (now - start)/1000);
+  requestAnimationFrame(frame);
+}
+function render(s, t){
+  const a = Math.min(Math.floor(s), SCENES-1), b = Math.min(a+1, SCENES-1), mx = s - a;
+  bindPair(a, b);
+  const e = mx*mx*(3-2*mx);
+  const ca = CAM[a], cb = CAM[b], c = ca.map((v,i)=>lerp(v, cb[i], e));
+  pointer.x = lerp(pointer.x, pointer.tx, 0.04); pointer.y = lerp(pointer.y, pointer.ty, 0.04);
+  const yaw = c[1] + (reduce?0:Math.sin(t*0.07)*0.06) + pointer.x*0.12, pitch = c[2] + pointer.y*0.06;
+  const narrow = W < 760;
+  const offx = 0;
+  const tgt = [0.35, c[3], 0];
+  const asp = W/H, zf = asp < 1 ? Math.min(2.6, 1.05/asp) : 1, dist = c[0] * zf;
+  const eye = [tgt[0] + Math.sin(yaw)*Math.cos(pitch)*dist, tgt[1] + Math.sin(pitch)*dist, Math.cos(yaw)*Math.cos(pitch)*dist];
+  const P = persp(c[4], W/H, 0.05, 60);
+  // Lens shift: keep the subject clear of the text column.
+  P[8] = narrow ? 0 : -0.30; P[9] = narrow ? -0.52 : 0;
+  const vp = mul(P, lookAt(eye, tgt));
+  gl.uniformMatrix4fv(uni.vp, false, new Float32Array(vp));
+  gl.uniform1f(uni.mix, mx); gl.uniform1f(uni.time, t); gl.uniform1f(uni.dpr, dpr);
+  gl.uniform1f(uni.scale, Math.min(W,H)*0.0105*Math.pow(zf, 0.8)); gl.uniform1f(uni.motion, reduce ? 0 : 1);
+  gl.uniform2f(uni.pointer, pointer.x, pointer.y); gl.uniform1f(uni.aspect, W/H); gl.uniform1f(uni.offx, offx); gl.uniform1f(uni.gain, GAIN);
+  gl.clearColor(7/255, 7/255, 10/255, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.drawArrays(gl.POINTS, 0, N);
+  // Instrument: n climbs with each era.
+  const n = Math.max(0, s-1);
+  inst.classList.toggle('hide', s < 0.6);
+  nval.textContent = s >= 7.98 ? 'n + 1' : n.toFixed(2);
+  const era = Math.round(s);
+  if (era !== lastShown){ lastShown = era; eraName.textContent = ERAS[era] || ''; ticks.forEach((tk,i)=>tk.classList.toggle('on', i < era-1)); }
+}
+document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) requestAnimationFrame(frame); });
+requestAnimationFrame(frame);
+window.__story = {render, stop(){ running = false; }, gain(g){ GAIN = g; }};
+})();
+</script>
+</body>
+</html>
